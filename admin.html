@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Admin Dashboard | Rakesh Vishwakarma Interior Designs</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* Admin specific styles */
+    .admin-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    
+    .stat-card {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 32px;
+      text-align: center;
+      border: 1px solid #F0E2D6;
+    }
+    
+    .stat-card i {
+      font-size: 2rem;
+      color: #C28254;
+      margin-bottom: 0.5rem;
+    }
+    
+    .stat-card h3 {
+      font-size: 1.8rem;
+      color: #2C2C2C;
+    }
+    
+    .admin-section {
+      margin-bottom: 2rem;
+    }
+    
+    .admin-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    
+    .admin-form input,
+    .admin-form textarea,
+    .admin-form select {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 48px;
+      background: #FEF7F0;
+      border: 1.5px solid #E2CEBC;
+      font-family: inherit;
+      transition: 0.2s;
+    }
+    
+    .admin-form input:focus,
+    .admin-form textarea:focus,
+    .admin-form select:focus {
+      outline: none;
+      border-color: #C28254;
+      box-shadow: 0 0 0 3px rgba(194,130,84,0.1);
+    }
+    
+    .admin-form textarea {
+      border-radius: 24px;
+      resize: vertical;
+    }
+    
+    .admin-project-item {
+      background: #FCF5EE;
+      border-radius: 32px;
+      padding: 1.2rem;
+      margin-bottom: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: 0.2s;
+    }
+    
+    .admin-project-item:hover {
+      transform: translateX(5px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    }
+    
+    .admin-project-info strong {
+      font-size: 1.1rem;
+      color: #2C2C2C;
+    }
+    
+    .admin-project-info small {
+      color: #C28254;
+      margin-left: 0.5rem;
+    }
+    
+    .admin-project-info p {
+      color: #5E4B38;
+      margin-top: 0.3rem;
+      font-size: 0.9rem;
+    }
+    
+    .admin-actions {
+      display: flex;
+      gap: 0.5rem;
+    }
+    
+    .edit-btn {
+      background: #4A90E2;
+      border: none;
+      border-radius: 40px;
+      padding: 8px 18px;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    
+    .edit-btn:hover {
+      background: #357ABD;
+    }
+    
+    .delete-btn {
+      background: #E27454;
+      border: none;
+      border-radius: 40px;
+      padding: 8px 18px;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    
+    .delete-btn:hover {
+      background: #C55A3A;
+    }
+    
+    .image-preview {
+      display: flex;
+      gap: 1rem;
+      margin-top: 0.5rem;
+    }
+    
+    .image-preview img {
+      width: 80px;
+      height: 80px;
+      object-fit: cover;
+      border-radius: 16px;
+      border: 2px solid #E2CEBC;
+    }
+    
+    .search-box {
+      margin-bottom: 1rem;
+      position: relative;
+    }
+    
+    .search-box input {
+      width: 100%;
+      padding: 12px 16px 12px 45px;
+      border-radius: 48px;
+      border: 1.5px solid #E2CEBC;
+      background: white;
+    }
+    
+    .search-box i {
+      position: absolute;
+      left: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #C28254;
+    }
+    
+    .toast-message {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #4CAF50;
+      color: white;
+      padding: 12px 24px;
+      border-radius: 50px;
+      z-index: 2000;
+      animation: slideInRight 0.3s ease-out;
+    }
+    
+    @keyframes slideInRight {
+      from {
+        transform: translateX(100%);
+        opacity: 0;
+      }
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+    
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      z-index: 3000;
+      justify-content: center;
+      align-items: center;
+    }
+    
+    .modal-content {
+      background: white;
+      padding: 2rem;
+      border-radius: 48px;
+      max-width: 500px;
+      width: 90%;
+    }
+    
+    .modal-content h3 {
+      margin-bottom: 1rem;
+    }
+    
+    .modal-buttons {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.5rem;
+      justify-content: flex-end;
+    }
+    
+    .security-tips {
+      background: #FFF8F0;
+      padding: 1rem;
+      border-radius: 24px;
+      margin-top: 1rem;
+      font-size: 0.85rem;
+    }
+    
+    .loading-spinner-small {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 2px solid #f3f3f3;
+      border-top: 2px solid #C28254;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin-right: 8px;
+    }
+    
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    
+    @media (max-width: 768px) {
+      .admin-project-item {
+        flex-direction: column;
+        gap: 1rem;
+      }
+      
+      .admin-actions {
+        width: 100%;
+        justify-content: flex-end;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="bg-warm"></div>
+<div class="subtle-pattern"></div>
+
+<header>
+  <div class="brand">RAKESH VISHWAKARMA<br><span>Admin Dashboard</span></div>
+  <button class="menu-btn" onclick="window.location.href='index.html'" aria-label="Home"><i class="fas fa-home"></i></button>
+</header>
+
+<main>
+  <div class="container">
+    <!-- Login Section -->
+    <div id="adminLoginPart" class="admin-login-box soft-card">
+      <h2><i class="fas fa-shield-alt"></i> Admin Access</h2>
+      <p>Enter secure password to manage projects</p>
+      <input type="password" id="adminPassInput" placeholder="Secure password" onkeypress="if(event.key==='Enter') verifyAdminAccess()">
+      <button onclick="verifyAdminAccess()" class="btn-warm">Unlock Dashboard</button>
+      <div class="security-tips">
+        <i class="fas fa-lock"></i> <strong>Security Tips:</strong>
+        <ul style="margin-top: 0.5rem; padding-left: 1.5rem;">
+          <li>Never share your password</li>
+          <li>Use strong password combinations</li>
+          <li>Logout after completing admin tasks</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div id="adminDashPart" style="display:none;">
+      <div class="admin-header">
+        <h2><i class="fas fa-crown"></i> Welcome, Admin</h2>
+        <div>
+          <button onclick="exportData()" class="btn-warm" style="background:#4A90E2; margin-right: 1rem;"><i class="fas fa-download"></i> Export Data</button>
+          <button onclick="logoutAdmin()" class="btn-warm" style="background:#999;"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        </div>
+      </div>
+
+      <!-- Dashboard Stats -->
+      <div class="admin-stats">
+        <div class="stat-card">
+          <i class="fas fa-project-diagram"></i>
+          <h3 id="totalProjects">0</h3>
+          <p>Total Projects</p>
+        </div>
+        <div class="stat-card">
+          <i class="fas fa-tag"></i>
+          <h3 id="totalCategories">0</h3>
+          <p>Categories</p>
+        </div>
+        <div class="stat-card">
+          <i class="fas fa-calendar-week"></i>
+          <h3 id="recentProjects">0</h3>
+          <p>Recent (30 days)</p>
+        </div>
+        <div class="stat-card">
+          <i class="fas fa-envelope"></i>
+          <h3 id="subscriberCount">0</h3>
+          <p>Newsletter Subs</p>
+        </div>
+      </div>
+
+      <!-- Add New Project Section -->
+      <div class="admin-section soft-card">
+        <h3><i class="fas fa-plus-circle"></i> Add New Project</h3>
+        <div class="admin-form">
+          <input type="text" id="projTitle" placeholder="Project Name*" autocomplete="off">
+          
+          <select id="projCategory">
+            <option value="all">All Categories</option>
+            <option value="living">Living Room</option>
+            <option value="kitchen">Kitchen</option>
+            <option value="bedroom">Bedroom</option>
+            <option value="office">Office Space</option>
+            <option value="bathroom">Bathroom</option>
+          </select>
+          
+          <textarea id="projDesc" placeholder="Short Description*" rows="3"></textarea>
+          
+          <input type="text" id="img1Url" placeholder="Image URL 1 (left)" autocomplete="off">
+          <input type="text" id="img2Url" placeholder="Image URL 2 (right)" autocomplete="off">
+          <input type="text" id="instaLink" placeholder="Instagram Post Link (optional)" autocomplete="off">
+          
+          <div id="imagePreview" class="image-preview"></div>
+          
+          <button onclick="publishProject()" class="btn-warm" id="publishBtn"><i class="fas fa-cloud-upload-alt"></i> Publish Project</button>
+        </div>
+      </div>
+
+      <!-- Manage Projects Section -->
+      <div class="admin-section soft-card">
+        <h3><i class="fas fa-list"></i> Manage Projects</h3>
+        
+        <div class="search-box">
+          <i class="fas fa-search"></i>
+          <input type="text" id="searchProjects" placeholder="Search projects by title or description...">
+        </div>
+        
+        <div id="adminProjectsList"></div>
+      </div>
+
+      <!-- Inquiries Section -->
+      <div class="admin-section soft-card">
+        <h3><i class="fas fa-envelope-open-text"></i> Contact Inquiries</h3>
+        <div id="inquiriesList"></div>
+      </div>
+
+      <!-- Newsletter Subscribers Section -->
+      <div class="admin-section soft-card">
+        <h3><i class="fas fa-envelope"></i> Newsletter Subscribers</h3>
+        <div id="subscribersList"></div>
+        <button onclick="exportSubscribers()" class="btn-warm" style="background:#4A90E2; margin-top: 1rem;"><i class="fas fa-file-csv"></i> Export Subscribers</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p>© 2025 Rakesh Vishwakarma — Admin Dashboard | <span id="lastLogin"></span></p>
+</footer>
+
+<!-- Edit Modal -->
+<div id="editModal" class="modal">
+  <div class="modal-content">
+    <h3><i class="fas fa-edit"></i> Edit Project</h3>
+    <input type="hidden" id="editProjectId">
+    <input type="text" id="editTitle" placeholder="Project Title" style="width:100%; margin-bottom:1rem; padding:12px; border-radius:48px; border:1px solid #E2CEBC;">
+    <textarea id="editDesc" placeholder="Description" rows="3" style="width:100%; margin-bottom:1rem; padding:12px; border-radius:24px; border:1px solid #E2CEBC;"></textarea>
+    <select id="editCategory" style="width:100%; margin-bottom:1rem; padding:12px; border-radius:48px; border:1px solid #E2CEBC;">
+      <option value="all">All Categories</option>
+      <option value="living">Living Room</option>
+      <option value="kitchen">Kitchen</option>
+      <option value="bedroom">Bedroom</option>
+      <option value="office">Office Space</option>
+      <option value="bathroom">Bathroom</option>
+    </select>
+    <div class="modal-buttons">
+      <button onclick="closeEditModal()" style="background:#999; padding:10px 20px; border:none; border-radius:40px; color:white; cursor:pointer;">Cancel</button>
+      <button onclick="saveEdit()" style="background:#C28254; padding:10px 20px; border:none; border-radius:40px; color:white; cursor:pointer;">Save Changes</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+<script src="projects-data.js"></script>
+<script>
+  // Firebase Configuration
+  const firebaseConfig = {
+    apiKey: "AIzaSyBNyNMCMxVywKsqmdGw2zMYfFiMT8xbTLM",
+    authDomain: "rakesh-interiordesigner.firebaseapp.com",
+    projectId: "rakesh-interiordesigner",
+    storageBucket: "rakesh-interiordesigner.firebasestorage.app",
+    messagingSenderId: "1007271631707",
+    appId: "1:1007271631707:web:2cdc7d50c0509e5cc4587e",
+    measurementId: "G-QMQRSZ1GSQ"
+  };
+
+  // Initialize Firebase
+  firebase.initializeApp(firebaseConfig);
+  const db = firebase.firestore();
+  
+  const MASTER_KEY = "Vishwa@2002";
+  let currentEditId = null;
+  
+  // Verify admin access
+  async function verifyAdminAccess() {
+    const pwd = document.getElementById("adminPassInput").value;
+    if(pwd === MASTER_KEY) {
+      document.getElementById("adminLoginPart").style.display = "none";
+      document.getElementById("adminDashPart").style.display = "block";
+      recordLastLogin();
+      await loadDashboardStats();
+      await renderAdminList();
+      await loadSubscribers();
+      await loadInquiries();
+      setupSearch();
+      showToast("Welcome back, Admin! 👋", "success");
+    } else { 
+      showToast("🔐 Wrong passcode! Access denied.", "error");
+    }
+  }
+  
+  // Record last login
+  function recordLastLogin() {
+    const now = new Date();
+    const loginTime = now.toLocaleString();
+    localStorage.setItem('lastAdminLogin', loginTime);
+    document.getElementById('lastLogin').innerText = `Last login: ${loginTime}`;
+  }
+  
+  // Load dashboard statistics from Firebase
+  async function loadDashboardStats() {
+    try {
+      // Get projects from Firebase
+      const projectsSnapshot = await db.collection('projects').get();
+      const projects = [];
+      projectsSnapshot.forEach(doc => {
+        projects.push({ id: doc.id, ...doc.data() });
+      });
+      
+      document.getElementById('totalProjects').innerText = projects.length;
+      
+      const categories = [...new Set(projects.map(p => p.category).filter(c => c && c !== 'all'))];
+      document.getElementById('totalCategories').innerText = categories.length;
+      
+      // Recent projects (last 30 days)
+      const thirtyDaysAgo = Date.now() - (30 * 24 * 60 * 60 * 1000);
+      const recent = projects.filter(p => {
+        const projectDate = p.createdAt ? p.createdAt.toDate().getTime() : parseInt(p.id);
+        return projectDate > thirtyDaysAgo;
+      }).length;
+      document.getElementById('recentProjects').innerText = recent;
+      
+      // Get subscribers from Firebase
+      const subscribersSnapshot = await db.collection('subscribers').get();
+      document.getElementById('subscriberCount').innerText = subscribersSnapshot.size;
+      
+    } catch (error) {
+      console.error('Error loading stats:', error);
+      // Fallback to localStorage
+      const projects = getProjects();
+      document.getElementById('totalProjects').innerText = projects.length;
+      const subscribers = JSON.parse(localStorage.getItem('newsletter_subscribers') || '[]');
+      document.getElementById('subscriberCount').innerText = subscribers.length;
+    }
+  }
+  
+  // Load inquiries from Firebase
+  async function loadInquiries() {
+    try {
+      const inquiriesSnapshot = await db.collection('inquiries').orderBy('createdAt', 'desc').get();
+      const inquiriesDiv = document.getElementById('inquiriesList');
+      
+      if (inquiriesSnapshot.empty) {
+        inquiriesDiv.innerHTML = '<p style="color:#9B7B5C; text-align:center; padding:1rem;">No inquiries yet.</p>';
+        return;
+      }
+      
+      let html = '<div style="max-height: 400px; overflow-y: auto;">';
+      inquiriesSnapshot.forEach(doc => {
+        const inquiry = doc.data();
+        const date = inquiry.createdAt ? inquiry.createdAt.toDate().toLocaleString() : 'Unknown date';
+        html += `
+          <div style="background:#FCF5EE; border-radius:24px; padding:1rem; margin-bottom:1rem;">
+            <div style="display:flex; justify-content:space-between; align-items:start; flex-wrap:wrap; gap:0.5rem;">
+              <div>
+                <strong><i class="fas fa-user"></i> ${escapeHtml(inquiry.name || 'N/A')}</strong>
+                <span style="background:#C28254; color:white; padding:2px 10px; border-radius:20px; font-size:0.7rem; margin-left:0.5rem;">${escapeHtml(inquiry.status || 'new')}</span>
+              </div>
+              <small style="color:#9B7B5C;">${date}</small>
+            </div>
+            <p style="margin-top:0.5rem;"><i class="fas fa-phone"></i> ${escapeHtml(inquiry.phone || 'N/A')}</p>
+            <p><i class="fas fa-envelope"></i> ${escapeHtml(inquiry.email || 'N/A')}</p>
+            <p><i class="fas fa-tag"></i> ${escapeHtml(inquiry.service || 'N/A')}</p>
+            <p><i class="fas fa-rupee-sign"></i> ${escapeHtml(inquiry.budget || 'Not specified')}</p>
+            <p style="margin-top:0.5rem; background:white; padding:0.5rem; border-radius:16px;">
+              <i class="fas fa-comment"></i> ${escapeHtml(inquiry.requirements || 'N/A')}
+            </p>
+            <div style="margin-top:0.8rem; display:flex; gap:0.5rem;">
+              <button onclick="markInquiryStatus('${doc.id}', 'read')" class="edit-btn" style="padding:5px 15px;">Mark as Read</button>
+              <button onclick="markInquiryStatus('${doc.id}', 'replied')" class="btn-warm" style="padding:5px 15px; margin:0;">Mark Replied</button>
+              <button onclick="deleteInquiry('${doc.id}')" class="delete-btn" style="padding:5px 15px;">Delete</button>
+            </div>
+          </div>
+        `;
+      });
+      html += '</div>';
+      inquiriesDiv.innerHTML = html;
+      
+    } catch (error) {
+      console.error('Error loading inquiries:', error);
+      document.getElementById('inquiriesList').innerHTML = '<p style="color:#9B7B5C;">Unable to load inquiries from Firebase.</p>';
+    }
+  }
+  
+  // Mark inquiry status
+  window.markInquiryStatus = async function(id, status) {
+    try {
+      await db.collection('inquiries').doc(id).update({
+        status: status,
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+      showToast(`Inquiry marked as ${status}`, 'success');
+      loadInquiries();
+    } catch (error) {
+      console.error('Error updating inquiry:', error);
+      showToast('Error updating inquiry status', 'error');
+    }
+  }
+  
+  // Delete inquiry
+  window.deleteInquiry = async function(id) {
+    if(confirm('Delete this inquiry?')) {
+      try {
+        await db.collection('inquiries').doc(id).delete();
+        showToast('Inquiry deleted successfully', 'success');
+        loadInquiries();
+      } catch (error) {
+        console.error('Error deleting inquiry:', error);
+        showToast('Error deleting inquiry', 'error');
+      }
+    }
+  }
+  
+  // Load newsletter subscribers from Firebase
+  async function loadSubscribers() {
+    try {
+      const subscribersSnapshot = await db.collection('subscribers').orderBy('subscribedAt', 'desc').get();
+      const subscribersDiv = document.getElementById('subscribersList');
+      
+      if (subscribersSnapshot.empty) {
+        subscribersDiv.innerHTML = '<p style="color:#9B7B5C; text-align:center; padding:1rem;">No subscribers yet.</p>';
+        return;
+      }
+      
+      let html = '<div style="max-height: 300px; overflow-y: auto;">';
+      subscribersSnapshot.forEach(doc => {
+        const subscriber = doc.data();
+        const date = subscriber.subscribedAt ? subscriber.subscribedAt.toDate().toLocaleString() : 'Unknown date';
+        html += `
+          <div style="background:#FCF5EE; border-radius:24px; padding:0.8rem; margin-bottom:0.5rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+            <span><i class="fas fa-envelope"></i> ${escapeHtml(subscriber.email)} <small style="color:#9B7B5C;">(${date})</small></span>
+            <button onclick="deleteSubscriberFirebase('${doc.id}')" class="delete-btn" style="padding:5px 15px;">Remove</button>
+          </div>
+        `;
+      });
+      html += '</div>';
+      subscribersDiv.innerHTML = html;
+      
+    } catch (error) {
+      console.error('Error loading subscribers:', error);
+      // Fallback to localStorage
+      const subscribers = JSON.parse(localStorage.getItem('newsletter_subscribers') || '[]');
+      let html = '<div style="max-height: 300px; overflow-y: auto;">';
+      subscribers.forEach((email, index) => {
+        html += `<div style="background:#FCF5EE; border-radius:24px; padding:0.8rem; margin-bottom:0.5rem; display:flex; justify-content:space-between; align-items:center;">
+                    <span><i class="fas fa-envelope"></i> ${escapeHtml(email)}</span>
+                    <button onclick="deleteSubscriberLocal(${index})" class="delete-btn" style="padding:5px 15px;">Remove</button>
+                 </div>`;
+      });
+      html += '</div>';
+      subscribersDiv.innerHTML = html;
+    }
+  }
+  
+  // Delete subscriber from Firebase
+  window.deleteSubscriberFirebase = async function(id) {
+    if(confirm('Remove this subscriber?')) {
+      try {
+        await db.collection('subscribers').doc(id).delete();
+        showToast('Subscriber removed successfully', 'success');
+        loadSubscribers();
+        loadDashboardStats();
+      } catch (error) {
+        console.error('Error deleting subscriber:', error);
+        showToast('Error removing subscriber', 'error');
+      }
+    }
+  }
+  
+  // Delete subscriber from localStorage (fallback)
+  window.deleteSubscriberLocal = function(index) {
+    if(confirm('Remove this subscriber?')) {
+      let subscribers = JSON.parse(localStorage.getItem('newsletter_subscribers') || '[]');
+      subscribers.splice(index, 1);
+      localStorage.setItem('newsletter_subscribers', JSON.stringify(subscribers));
+      loadSubscribers();
+      loadDashboardStats();
+      showToast('Subscriber removed successfully', 'success');
+    }
+  }
+  
+  // Export subscribers
+  async function exportSubscribers() {
+    try {
+      const subscribersSnapshot = await db.collection('subscribers').get();
+      const subscribers = [];
+      subscribersSnapshot.forEach(doc => {
+        subscribers.push(doc.data().email);
+      });
+      
+      if (subscribers.length === 0) {
+        showToast('No subscribers to export', 'error');
+        return;
+      }
+      
+      const csv = subscribers.join('\n');
+      const blob = new Blob([csv], { type: 'text/csv' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `subscribers_${new Date().toISOString().split('T')[0]}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Subscribers exported successfully', 'success');
+    } catch (error) {
+      // Fallback to localStorage
+      const subscribers = JSON.parse(localStorage.getItem('newsletter_subscribers') || '[]');
+      if (subscribers.length === 0) {
+        showToast('No subscribers to export', 'error');
+        return;
+      }
+      const csv = subscribers.join('\n');
+      const blob = new Blob([csv], { type: 'text/csv' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `subscribers_${new Date().toISOString().split('T')[0]}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Subscribers exported successfully', 'success');
+    }
+  }
+  
+  // Export all data
+  async function exportData() {
+    try {
+      const projectsSnapshot = await db.collection('projects').get();
+      const projects = [];
+      projectsSnapshot.forEach(doc => {
+        projects.push({ id: doc.id, ...doc.data() });
+      });
+      
+      const data = {
+        projects: projects,
+        exportDate: new Date().toISOString(),
+        totalProjects: projects.length
+      };
+      
+      const json = JSON.stringify(data, null, 2);
+      const blob = new Blob([json], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `projects_backup_${new Date().toISOString().split('T')[0]}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Data exported successfully', 'success');
+    } catch (error) {
+      showToast('Error exporting data', 'error');
+    }
+  }
+  
+  // Render admin project list with search
+  async function renderAdminList(searchTerm = '') {
+    try {
+      let projectsQuery = db.collection('projects').orderBy('createdAt', 'desc');
+      const projectsSnapshot = await projectsQuery.get();
+      let projects = [];
+      projectsSnapshot.forEach(doc => {
+        projects.push({ id: doc.id, ...doc.data() });
+      });
+      
+      if (searchTerm) {
+        projects = projects.filter(p => 
+          p.title && p.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+          p.description && p.description.toLowerCase().includes(searchTerm.toLowerCase())
+        );
+      }
+      
+      const listDiv = document.getElementById("adminProjectsList");
+      if(!listDiv) return;
+      
+      if (projects.length === 0) {
+        listDiv.innerHTML = "<p style='text-align:center; padding:2rem;'>No projects found. Add your first project above!</p>";
+        return;
+      }
+      
+      let items = "";
+      projects.forEach(proj => {
+        const createdDate = proj.createdAt ? proj.createdAt.toDate().toLocaleDateString() : 'Just added';
+        items += `<div class="admin-project-item">
+                    <div class="admin-project-info">
+                      <strong>${escapeHtml(proj.title || 'Untitled')}</strong>
+                      <small>${proj.category || 'General'}</small>
+                      <p>${escapeHtml((proj.description || '').substring(0, 80))}...</p>
+                      <small style="color:#9B7B5C;">Added: ${createdDate}</small>
+                    </div>
+                    <div class="admin-actions">
+                      <button onclick="openEditModal('${proj.id}')" class="edit-btn"><i class="fas fa-edit"></i> Edit</button>
+                      <button onclick="deleteProject('${proj.id}')" class="delete-btn"><i class="fas fa-trash"></i> Delete</button>
+                    </div>
+                  </div>`;
+      });
+      listDiv.innerHTML = items;
+      
+    } catch (error) {
+      console.error('Error loading projects:', error);
+      // Fallback to localStorage
+      let projects = getProjects();
+      if (searchTerm) {
+        projects = projects.filter(p => 
+          p.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+          p.description.toLowerCase().includes(searchTerm.toLowerCase())
+        );
+      }
+      // Render fallback...
+    }
+  }
+  
+  // Setup search functionality
+  function setupSearch() {
+    const searchInput = document.getElementById('searchProjects');
+    if (searchInput) {
+      searchInput.addEventListener('input', (e) => {
+        renderAdminList(e.target.value);
+      });
+    }
+  }
+  
+  // Open edit modal
+  window.openEditModal = async function(id) {
+    try {
+      const docRef = await db.collection('projects').doc(id).get();
+      if (docRef.exists) {
+        const project = { id: docRef.id, ...docRef.data() };
+        document.getElementById('editProjectId').value = project.id;
+        document.getElementById('editTitle').value = project.title || '';
+        document.getElementById('editDesc').value = project.description || '';
+        document.getElementById('editCategory').value = project.category || 'all';
+        document.getElementById('editModal').style.display = 'flex';
+      }
+    } catch (error) {
+      console.error('Error loading project:', error);
+      showToast('Error loading project', 'error');
+    }
+  }
+  
+  // Save edit
+  async function saveEdit() {
+    const id = document.getElementById('editProjectId').value;
+    const newTitle = document.getElementById('editTitle').value.trim();
+    const newDesc = document.getElementById('editDesc').value.trim();
+    const newCategory = document.getElementById('editCategory').value;
+    
+    if (!newTitle || !newDesc) {
+      showToast('Title and description are required', 'error');
+      return;
+    }
+    
+    try {
+      await db.collection('projects').doc(id).update({
+        title: newTitle,
+        description: newDesc,
+        category: newCategory,
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+      });
+      
+      closeEditModal();
+      await renderAdminList();
+      await loadDashboardStats();
+      showToast('Project updated successfully!', 'success');
+      
+    } catch (error) {
+      console.error('Error updating project:', error);
+      showToast('Error updating project', 'error');
+    }
+  }
+  
+  // Close edit modal
+  function closeEditModal() {
+    document.getElementById('editModal').style.display = 'none';
+  }
+  
+  // Publish new project to Firebase
+  async function publishProject() {
+    const title = document.getElementById("projTitle").value.trim();
+    const desc = document.getElementById("projDesc").value.trim();
+    if(!title || !desc) { 
+      showToast("Please fill title and description ✨", "error");
+      return; 
+    }
+    
+    const publishBtn = document.getElementById('publishBtn');
+    const originalText = publishBtn.innerHTML;
+    publishBtn.disabled = true;
+    publishBtn.innerHTML = '<span class="loading-spinner-small"></span> Publishing...';
+    
+    try {
+      const newProject = {
+        title: title,
+        description: desc,
+        category: document.getElementById("projCategory").value,
+        img1: document.getElementById("img1Url").value.trim() || "https://placehold.co/800x500?text=New+Project",
+        img2: document.getElementById("img2Url").value.trim() || "https://placehold.co/800x500?text=Design+Inspiration",
+        insta: document.getElementById("instaLink").value.trim(),
+        createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+      };
+      
+      await db.collection('projects').add(newProject);
+      
+      // Clear form
+      document.getElementById("projTitle").value = "";
+      document.getElementById("projDesc").value = "";
+      document.getElementById("img1Url").value = "";
+      document.getElementById("img2Url").value = "";
+      document.getElementById("instaLink").value = "";
+      document.getElementById("projCategory").value = "all";
+      document.getElementById("imagePreview").innerHTML = "";
+      
+      await renderAdminList();
+      await loadDashboardStats();
+      showToast("✅ New design added! It's live on website.", "success");
+      
+    } catch (error) {
+      console.error('Error adding project:', error);
+      showToast("❌ Error adding project. Please try again.", "error");
+    } finally {
+      publishBtn.disabled = false;
+      publishBtn.innerHTML = originalText;
+    }
+  }
+  
+  // Delete project from Firebase
+  window.deleteProject = async function(id) {
+    if(confirm("Are you sure you want to remove this project?")) {
+      try {
+        await db.collection('projects').doc(id).delete();
+        await renderAdminList();
+        await loadDashboardStats();
+        showToast("Project deleted successfully", "success");
+      } catch (error) {
+        console.error('Error deleting project:', error);
+        showToast("Error deleting project", "error");
+      }
+    }
+  }
+  
+  // Logout admin
+  function logoutAdmin() {
+    document.getElementById("adminLoginPart").style.display = "block";
+    document.getElementById("adminDashPart").style.display = "none";
+    document.getElementById("adminPassInput").value = "";
+    showToast("Logged out successfully", "success");
+  }
+  
+  // Show toast notification
+  function showToast(message, type = 'success') {
+    const toast = document.createElement('div');
+    toast.className = 'toast-message';
+    toast.style.background = type === 'success' ? '#4CAF50' : '#f44336';
+    toast.innerHTML = `<i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i> ${message}`;
+    document.body.appendChild(toast);
+    
+    setTimeout(() => {
+      toast.remove();
+    }, 3000);
+  }
+  
+  // Image preview
+  function setupImagePreview() {
+    const img1Input = document.getElementById('img1Url');
+    const img2Input = document.getElementById('img2Url');
+    const previewDiv = document.getElementById('imagePreview');
+    
+    function updatePreview() {
+      const url1 = img1Input.value;
+      const url2 = img2Input.value;
+      
+      let html = '';
+      if (url1) html += `<img src="${url1}" onerror="this.src='https://placehold.co/800x500?text=Invalid+URL'">`;
+      if (url2) html += `<img src="${url2}" onerror="this.src='https://placehold.co/800x500?text=Invalid+URL'">`;
+      
+      previewDiv.innerHTML = html;
+    }
+    
+    img1Input.addEventListener('input', updatePreview);
+    img2Input.addEventListener('input', updatePreview);
+  }
+  
+  function escapeHtml(str) { 
+    if(!str) return '';
+    return str.replace(/[&<>]/g, function(m){
+      if(m==='&') return '&amp;'; 
+      if(m==='<') return '&lt;'; 
+      if(m==='>') return '&gt;'; 
+      return m;
+    }); 
+  }
+  
+  // Initialize
+  document.addEventListener('DOMContentLoaded', () => {
+    setupImagePreview();
+  });
+</script>
+</body>
+</html>

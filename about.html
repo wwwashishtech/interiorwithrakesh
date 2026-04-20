@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>About Rakesh Vishwakarma | Interior Designer Since 2002 | 500+ Happy Homes</title>
+  <meta name="description" content="Meet Rakesh Vishwakarma - Award-winning interior designer with 23+ years of experience. Transforming 500+ homes across India into beautiful, functional spaces.">
+  <meta name="keywords" content="interior designer about, Rakesh Vishwakarma, interior design philosophy, best interior designer India">
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    /* Additional styles for about page */
+    .about-section-full {
+      margin: 2rem 0;
+      padding: 2.5rem;
+    }
+    
+    .about-grid-full {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 3rem;
+      align-items: start;
+    }
+    
+    .about-img-full {
+      position: sticky;
+      top: 100px;
+    }
+    
+    .about-img-full img {
+      width: 100%;
+      border-radius: 40px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+      border: 4px solid #F2E3D8;
+    }
+    
+    .about-text-full h2 {
+      font-size: 2rem;
+      margin: 1rem 0;
+      color: #2C2C2C;
+    }
+    
+    .about-text-full p {
+      margin: 1rem 0;
+      line-height: 1.6;
+      color: #5E4B38;
+    }
+    
+    .achievements {
+      background: #FFF8F0;
+      padding: 1.5rem;
+      border-radius: 32px;
+      margin-top: 1.5rem;
+    }
+    
+    .achievements h3 {
+      color: #A66F42;
+      margin-bottom: 1rem;
+    }
+    
+    .achievements ul {
+      list-style: none;
+      padding: 0;
+    }
+    
+    .achievements li {
+      margin: 0.8rem 0;
+      padding-left: 0;
+      font-size: 1rem;
+    }
+    
+    /* Skills Section */
+    .skills-section {
+      margin: 4rem 0;
+    }
+    
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    
+    .skill-card {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 32px;
+      border: 1px solid #F0E2D6;
+    }
+    
+    .skill-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+    
+    .progress-bar {
+      background: #F0E2D6;
+      height: 10px;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    
+    .progress-fill {
+      background: #C28254;
+      height: 100%;
+      border-radius: 10px;
+      width: 0;
+      transition: width 1.5s ease-out;
+    }
+    
+    /* Journey Timeline */
+    .timeline-section {
+      margin: 4rem 0;
+    }
+    
+    .timeline {
+      position: relative;
+      max-width: 800px;
+      margin: 2rem auto;
+      padding: 2rem 0;
+    }
+    
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 2px;
+      height: 100%;
+      background: #DAB28A;
+    }
+    
+    .timeline-item {
+      position: relative;
+      margin-bottom: 3rem;
+    }
+    
+    .timeline-dot {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 20px;
+      height: 20px;
+      background: #C28254;
+      border-radius: 50%;
+      border: 3px solid #FFF8F0;
+      z-index: 1;
+    }
+    
+    .timeline-content {
+      width: 45%;
+      padding: 1.5rem;
+      background: white;
+      border-radius: 24px;
+      position: relative;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    }
+    
+    .timeline-item:nth-child(odd) .timeline-content {
+      float: left;
+    }
+    
+    .timeline-item:nth-child(even) .timeline-content {
+      float: right;
+    }
+    
+    .timeline-content h3 {
+      color: #A66F42;
+      margin-bottom: 0.5rem;
+    }
+    
+    .timeline-content .year {
+      font-weight: bold;
+      color: #C28254;
+      margin-bottom: 0.5rem;
+      display: inline-block;
+    }
+    
+    /* Certifications */
+    .certifications-section {
+      margin: 4rem 0;
+    }
+    
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    
+    .cert-card {
+      text-align: center;
+      padding: 1.5rem;
+      background: white;
+      border-radius: 32px;
+      transition: 0.3s;
+    }
+    
+    .cert-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+    
+    .cert-card i {
+      font-size: 3rem;
+      color: #C28254;
+      margin-bottom: 1rem;
+    }
+    
+    /* Newsletter Section */
+    .newsletter-section {
+      margin: 4rem 0;
+      padding: 3rem;
+      text-align: center;
+      background: linear-gradient(135deg, #FFF8F0 0%, #FEEBDD 100%);
+    }
+    
+    .newsletter-form {
+      display: flex;
+      gap: 1rem;
+      max-width: 500px;
+      margin: 1.5rem auto 0;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    
+    .newsletter-form input {
+      flex: 1;
+      padding: 12px 20px;
+      border-radius: 50px;
+      border: 1px solid #E2CEBC;
+      background: white;
+      font-family: inherit;
+    }
+    
+    .newsletter-form button {
+      margin: 0;
+      padding: 12px 30px;
+    }
+    
+    @media (max-width: 768px) {
+      .about-grid-full {
+        grid-template-columns: 1fr;
+      }
+      
+      .about-img-full {
+        position: relative;
+        top: 0;
+      }
+      
+      .timeline::before {
+        left: 20px;
+      }
+      
+      .timeline-dot {
+        left: 20px;
+      }
+      
+      .timeline-content {
+        width: calc(100% - 50px);
+        float: right !important;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="bg-warm"></div>
+<div class="subtle-pattern"></div>
+
+<header>
+  <div class="brand">✨ RAKESH VISHWAKARMA<br><span>Interior Designer & Architect</span></div>
+  <button class="menu-btn" onclick="toggleSidebar()" aria-label="Menu"><i class="fas fa-leaf"></i></button>
+</header>
+
+<nav id="sidebar" class="sidebar">
+  <button class="close-btn" onclick="toggleSidebar()" aria-label="Close">✕</button>
+  <ul>
+    <li><a href="index.html" onclick="toggleSidebar()"><i class="fas fa-home"></i> Home</a></li>
+    <li><a href="projects.html" onclick="toggleSidebar()"><i class="fas fa-palette"></i> Our Work</a></li>
+    <li><a href="gallery.html" onclick="toggleSidebar()"><i class="fas fa-camera"></i> Studio Gallery</a></li>
+    <li><a href="about.html" onclick="toggleSidebar()"><i class="fas fa-user-astronaut"></i> About Rakesh</a></li>
+    <li><a href="contact.html" onclick="toggleSidebar()"><i class="fas fa-envelope"></i> Contact</a></li>
+    <li><a href="admin.html" onclick="toggleSidebar()"><i class="fas fa-key"></i> Admin Zone</a></li>
+  </ul>
+  <div class="sidebar-footer">
+    <p style="font-size: 0.8rem; color: #9B7B5C; margin-top: 2rem; text-align: center;">
+      <i class="fas fa-phone-alt"></i> +91 98697 51264<br>
+      <i class="fas fa-envelope"></i> rakesh220582@gmail.com
+    </p>
+  </div>
+</nav>
+
+<main>
+  <div class="container">
+    <div class="page-header" data-aos="fade-up">
+      <h1 class="page-title">About Rakesh Vishwakarma</h1>
+      <p class="page-subtitle">Crafting dreams into spaces since 2002</p>
+    </div>
+
+    <!-- Main About Section -->
+    <div class="about-section-full soft-card" data-aos="fade-right">
+      <div class="about-grid-full">
+        <div class="about-img-full">
+          <img src="https://images.pexels.com/photos/3777574/pexels-photo-3777574.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Rakesh Vishwakarma - Interior Designer">
+          <div style="text-align: center; margin-top: 1rem;">
+            <a href="contact.html" class="btn-warm" style="display: inline-block; margin-top: 0; padding: 10px 25px;">Book Consultation →</a>
+          </div>
+        </div>
+        <div class="about-text-full">
+          <span class="badge-since"><i class="far fa-calendar-alt"></i> Since 2002 — 23+ years of excellence</span>
+          <h2>The Visionary Behind the Magic</h2>
+          <p>Hello! I'm Rakesh Vishwakarma, and I believe that your home should tell your unique story. With over two decades of experience in interior design and architecture, I've had the privilege of transforming over 500 homes across India into warm, functional, and beautiful spaces.</p>
+          <p>My journey began in 2002 with a simple philosophy: design isn't just about furniture and colors – it's about creating happiness every time you walk through your door. Whether it's a cozy corner for morning tea or a grand living room for family gatherings, every element is crafted with love, care, and timeless beauty.</p>
+          <div class="achievements">
+            <h3><i class="fas fa-award"></i> Achievements & Recognition</h3>
+            <ul>
+              <li>🏆 Awarded "Best Interior Designer" 2023 by Home & Living Magazine</li>
+              <li>⭐ 500+ successful residential projects across 15+ cities</li>
+              <li>🌍 Pan India service with international design sensibilities</li>
+              <li>💡 Featured in leading design magazines and publications</li>
+              <li>🎯 98% client retention rate with repeat business</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Skills Section -->
+    <div class="skills-section" data-aos="fade-up">
+      <h2 class="section-title">Core Competencies</h2>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <div class="skill-header">
+            <span>Residential Interior Design</span>
+            <span>98%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" data-width="98"></div>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-header">
+            <span>Modular Kitchen Design</span>
+            <span>95%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" data-width="95"></div>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-header">
+            <span>Space Planning</span>
+            <span>97%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" data-width="97"></div>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-header">
+            <span>3D Visualization</span>
+            <span>92%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" data-width="92"></div>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-header">
+            <span>Project Management</span>
+            <span>96%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" data-width="96"></div>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-header">
+            <span>Client Satisfaction</span>
+            <span>100%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" data-width="100"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Journey Timeline -->
+    <div class="timeline-section" data-aos="fade-up">
+      <h2 class="section-title">Professional Journey</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <span class="year">2002</span>
+            <h3>Started the Journey</h3>
+            <p>Began career as an independent interior designer with first residential project in Mumbai.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <span class="year">2008</span>
+            <h3>Expanded Operations</h3>
+            <p>Opened first design studio and expanded team to handle multiple projects simultaneously.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <span class="year">2015</span>
+            <h3>100th Project Milestone</h3>
+            <p>Completed 100 successful residential projects, earning recognition in local design circles.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <span class="year">2020</span>
+            <h3>Digital Transformation</h3>
+            <p>Launched virtual design consultations and expanded services pan-India.</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <span class="year">2023</span>
+            <h3>Award-Winning Designer</h3>
+            <p>Received "Best Interior Designer" award and crossed 500+ happy homes milestone.</p>
+          </div>
+        </div>
+        <div style="clear: both;"></div>
+      </div>
+    </div>
+
+    <div class="philosophy-section" data-aos="fade-up">
+      <h2 class="section-title">My Design Philosophy</h2>
+      <div class="philosophy-grid">
+        <div class="philosophy-card">
+          <i class="fas fa-heart"></i>
+          <h3>Emotional Design</h3>
+          <p>Every space should evoke positive emotions and create lasting memories for you and your family.</p>
+        </div>
+        <div class="philosophy-card">
+          <i class="fas fa-leaf"></i>
+          <h3>Sustainable Luxury</h3>
+          <p>Beautiful designs that respect nature and promote eco-friendly living without compromising on style.</p>
+        </div>
+        <div class="philosophy-card">
+          <i class="fas fa-users"></i>
+          <h3>Client-Centric</h3>
+          <p>Your vision, your needs, your personality – reflected in every corner of your home.</p>
+        </div>
+        <div class="philosophy-card">
+          <i class="fas fa-clock"></i>
+          <h3>Timeless Beauty</h3>
+          <p>Designs that never go out of style, ensuring your home remains beautiful for years to come.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Certifications -->
+    <div class="certifications-section" data-aos="fade-up">
+      <h2 class="section-title">Professional Certifications</h2>
+      <div class="cert-grid">
+        <div class="cert-card">
+          <i class="fas fa-certificate"></i>
+          <h3>Certified Interior Designer</h3>
+          <p>Council of Architecture</p>
+        </div>
+        <div class="cert-card">
+          <i class="fas fa-leaf"></i>
+          <h3>Green Building Certified</h3>
+          <p>IGBC Accredited Professional</p>
+        </div>
+        <div class="cert-card">
+          <i class="fas fa-cube"></i>
+          <h3>Vastu Expert</h3>
+          <p>Certified Vastu Consultant</p>
+        </div>
+        <div class="cert-card">
+          <i class="fas fa-paint-bucket"></i>
+          <h3>Color Psychology</h3>
+          <p>Advanced Color Theory Certified</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonials-section" data-aos="fade-up">
+      <h2 class="section-title">What Clients Say</h2>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <i class="fas fa-quote-left"></i>
+          <p>Rakesh transformed our small apartment into a spacious, elegant home. His attention to detail is remarkable!</p>
+          <h4>- Priya Sharma, Mumbai</h4>
+          <div class="rating">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <i class="fas fa-quote-left"></i>
+          <p>The modular kitchen he designed is not just beautiful but super functional. Cooking has become a joy!</p>
+          <h4>- Amit Patel, Ahmedabad</h4>
+          <div class="rating">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <i class="fas fa-quote-left"></i>
+          <p>Professional, creative, and incredibly warm to work with. Highly recommend Rakesh for any home project.</p>
+          <h4>- Neha Gupta, Delhi</h4>
+          <div class="rating">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Newsletter Section -->
+    <div class="newsletter-section soft-card" data-aos="fade-up">
+      <h2><i class="fas fa-envelope-open-text"></i> Stay Inspired</h2>
+      <p>Subscribe to get design tips, trend updates, and exclusive offers directly in your inbox.</p>
+      <form class="newsletter-form" id="newsletterForm">
+        <input type="email" placeholder="Enter your email address" required>
+        <button type="submit" class="btn-warm">Subscribe</button>
+      </form>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-content">
+    <div class="footer-section">
+      <h4>Rakesh Vishwakarma</h4>
+      <p>Premium Interiors & Architecture Since 2002</p>
+    </div>
+    <div class="footer-section">
+      <h4>Quick Links</h4>
+      <a href="index.html">Home</a>
+      <a href="projects.html">Projects</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-section">
+      <h4>Contact Info</h4>
+      <p><i class="fas fa-phone"></i> <a href="tel:+919869751264">+91 98697 51264</a></p>
+      <p><i class="fas fa-envelope"></i> <a href="mailto:rakesh220582@gmail.com">rakesh220582@gmail.com</a></p>
+    </div>
+    <div class="footer-section">
+      <h4>Follow Us</h4>
+      <div class="footer-social">
+        <a href="https://instagram.com/home._interior._decor" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://wa.me/919869751264" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        <a href="mailto:rakesh220582@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Rakesh Vishwakarma — Interiors with heart. Since 2002, transforming homes into dreams.</p>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="script.js"></script>
+<script>
+  AOS.init({ duration: 700, once: true, offset: 100 });
+  
+  // Animate progress bars when they come into view
+  function animateProgressBars() {
+    const progressBars = document.querySelectorAll('.progress-fill');
+    
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const fill = entry.target;
+          const width = fill.getAttribute('data-width');
+          fill.style.width = width + '%';
+          observer.unobserve(fill);
+        }
+      });
+    }, { threshold: 0.5 });
+    
+    progressBars.forEach(bar => {
+      observer.observe(bar);
+    });
+  }
+  
+  // Newsletter subscription
+  function setupNewsletter() {
+    const newsletterForm = document.getElementById('newsletterForm');
+    if (newsletterForm) {
+      newsletterForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const email = this.querySelector('input[type="email"]').value;
+        if (email) {
+          // Store in localStorage for demo
+          let subscribers = JSON.parse(localStorage.getItem('newsletter_subscribers') || '[]');
+          if (!subscribers.includes(email)) {
+            subscribers.push(email);
+            localStorage.setItem('newsletter_subscribers', JSON.stringify(subscribers));
+          }
+          alert('🎉 Thank you for subscribing! You\'ll receive our design inspiration newsletter.');
+          this.reset();
+        }
+      });
+    }
+  }
+  
+  // Add rating stars styling
+  function addRatingStyles() {
+    const style = document.createElement('style');
+    style.textContent = `
+      .rating {
+        margin-top: 0.8rem;
+        color: #FFD700;
+        font-size: 0.9rem;
+      }
+      .rating i {
+        margin-right: 2px;
+      }
+    `;
+    document.head.appendChild(style);
+  }
+  
+  // Initialize all features
+  document.addEventListener('DOMContentLoaded', () => {
+    animateProgressBars();
+    setupNewsletter();
+    addRatingStyles();
+  });
+</script>
+</body>
+</html>

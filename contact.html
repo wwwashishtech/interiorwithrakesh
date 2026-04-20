@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Contact | Rakesh Vishwakarma Interior Designs | Free Consultation</title>
+  <meta name="description" content="Get in touch with Rakesh Vishwakarma for a free consultation. Transform your home with premium interior design services. Call, WhatsApp, or email us today!">
+  <meta name="keywords" content="contact interior designer, book consultation, interior design quote, Rakesh Vishwakarma contact">
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    /* Additional styles for contact page */
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 2rem;
+      margin: 3rem 0;
+    }
+    
+    .contact-info-card, .contact-form-card {
+      padding: 2rem;
+      transition: transform 0.3s ease;
+    }
+    
+    .contact-info-card:hover, .contact-form-card:hover {
+      transform: translateY(-5px);
+    }
+    
+    .contact-details {
+      margin: 1.5rem 0;
+    }
+    
+    .contact-details p {
+      margin: 1rem 0;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    
+    .contact-details i {
+      width: 30px;
+      color: #C28254;
+      font-size: 1.2rem;
+    }
+    
+    .contact-details a {
+      color: #5E4B38;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    
+    .contact-details a:hover {
+      color: #C28254;
+    }
+    
+    .business-hours {
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 2px dashed #E2CEBC;
+    }
+    
+    .business-hours h3 {
+      margin-bottom: 1rem;
+      color: #A66F42;
+    }
+    
+    .contact-form-card input,
+    .contact-form-card textarea,
+    .contact-form-card select {
+      width: 100%;
+      padding: 12px 16px;
+      margin: 8px 0;
+      border-radius: 48px;
+      background: #FEF7F0;
+      border: 1.5px solid #E2CEBC;
+      font-family: inherit;
+      transition: all 0.2s;
+    }
+    
+    .contact-form-card input:focus,
+    .contact-form-card textarea:focus,
+    .contact-form-card select:focus {
+      outline: none;
+      border-color: #C28254;
+      box-shadow: 0 0 0 3px rgba(194,130,84,0.1);
+    }
+    
+    .contact-form-card textarea {
+      border-radius: 24px;
+      resize: vertical;
+    }
+    
+    .contact-form-card button {
+      width: 100%;
+      margin-top: 1rem;
+    }
+    
+    .map-section {
+      padding: 2rem;
+      margin: 2rem 0;
+      text-align: center;
+    }
+    
+    .service-cities {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+      margin-top: 1.5rem;
+    }
+    
+    .service-cities span {
+      background: #F3E3D5;
+      padding: 0.5rem 1.2rem;
+      border-radius: 40px;
+      color: #A66F42;
+      font-weight: 500;
+      transition: all 0.2s;
+      cursor: default;
+    }
+    
+    .service-cities span:hover {
+      background: #C28254;
+      color: white;
+      transform: translateY(-2px);
+    }
+    
+    .emergency-contact {
+      background: linear-gradient(135deg, #C28254 0%, #A86E44 100%);
+      color: white;
+      padding: 1.5rem;
+      border-radius: 32px;
+      margin-top: 1.5rem;
+      text-align: center;
+    }
+    
+    .emergency-contact a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    
+    .emergency-contact i {
+      margin-right: 0.5rem;
+    }
+    
+    .form-success {
+      background: #4CAF50;
+      color: white;
+      padding: 1rem;
+      border-radius: 48px;
+      text-align: center;
+      margin-top: 1rem;
+      animation: slideUp 0.3s ease-out;
+    }
+    
+    .form-error {
+      background: #f44336;
+      color: white;
+      padding: 0.8rem;
+      border-radius: 48px;
+      text-align: center;
+      margin-top: 0.5rem;
+      font-size: 0.9rem;
+      animation: shake 0.3s ease-out;
+    }
+    
+    @keyframes slideUp {
+      from {
+        transform: translateY(20px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+    
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-10px); }
+      75% { transform: translateX(10px); }
+    }
+    
+    .whatsapp-float {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #25D366;
+      color: white;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      z-index: 1000;
+      transition: all 0.3s;
+      text-decoration: none;
+    }
+    
+    .whatsapp-float:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+    }
+    
+    .quick-response {
+      font-size: 0.85rem;
+      color: #9B7B5C;
+      margin-top: 0.5rem;
+      text-align: center;
+    }
+    
+    /* Loading Spinner */
+    .loading-spinner-small {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 2px solid #f3f3f3;
+      border-top: 2px solid #C28254;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin-right: 8px;
+    }
+    
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    
+    @media (max-width: 768px) {
+      .contact-wrapper {
+        grid-template-columns: 1fr;
+      }
+      
+      .whatsapp-float {
+        width: 50px;
+        height: 50px;
+        font-size: 1.5rem;
+        bottom: 15px;
+        right: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="bg-warm"></div>
+<div class="subtle-pattern"></div>
+
+<header>
+  <div class="brand">✨ RAKESH VISHWAKARMA<br><span>Interior Designer & Architect</span></div>
+  <button class="menu-btn" onclick="toggleSidebar()" aria-label="Menu"><i class="fas fa-leaf"></i></button>
+</header>
+
+<nav id="sidebar" class="sidebar">
+  <button class="close-btn" onclick="toggleSidebar()" aria-label="Close">✕</button>
+  <ul>
+    <li><a href="index.html" onclick="toggleSidebar()"><i class="fas fa-home"></i> Home</a></li>
+    <li><a href="projects.html" onclick="toggleSidebar()"><i class="fas fa-palette"></i> Our Work</a></li>
+    <li><a href="gallery.html" onclick="toggleSidebar()"><i class="fas fa-camera"></i> Studio Gallery</a></li>
+    <li><a href="about.html" onclick="toggleSidebar()"><i class="fas fa-user-astronaut"></i> About Rakesh</a></li>
+    <li><a href="contact.html" onclick="toggleSidebar()"><i class="fas fa-envelope"></i> Contact</a></li>
+    <li><a href="admin.html" onclick="toggleSidebar()"><i class="fas fa-key"></i> Admin Zone</a></li>
+  </ul>
+  <div class="sidebar-footer">
+    <p style="font-size: 0.8rem; color: #9B7B5C; margin-top: 2rem; text-align: center;">
+      <i class="fas fa-phone-alt"></i> +91 98697 51264<br>
+      <i class="fas fa-envelope"></i> rakesh220582@gmail.com
+    </p>
+  </div>
+</nav>
+
+<main>
+  <div class="container">
+    <div class="page-header" data-aos="fade-up">
+      <h1 class="page-title">Let's Create Magic Together</h1>
+      <p class="page-subtitle">Get in touch for a free consultation</p>
+    </div>
+
+    <div class="contact-wrapper" data-aos="fade-up">
+      <!-- Contact Information Card -->
+      <div class="contact-info-card soft-card">
+        <h2><i class="fas fa-phone-alt"></i> Contact Information</h2>
+        <div class="contact-details">
+          <p><i class="fas fa-user"></i> <strong>Rakesh Vishwakarma</strong><br>Principal Designer & Architect</p>
+          <p><i class="fas fa-envelope"></i> <a href="mailto:rakesh220582@gmail.com">rakesh220582@gmail.com</a></p>
+          <p><i class="fas fa-phone"></i> <a href="tel:+919869751264">+91 98697 51264</a></p>
+          <p><i class="fab fa-whatsapp"></i> <a href="https://wa.me/919869751264" target="_blank">WhatsApp Me (Click to chat)</a></p>
+          <p><i class="fab fa-instagram"></i> <a href="https://instagram.com/home._interior._decor" target="_blank">@home._interior._decor</a></p>
+        </div>
+        
+        <div class="business-hours">
+          <h3><i class="fas fa-clock"></i> Business Hours</h3>
+          <p><strong>Monday - Saturday:</strong> 10:00 AM - 7:00 PM</p>
+          <p><strong>Sunday:</strong> By Appointment Only</p>
+          <p><i class="fas fa-hourglass-half"></i> Response Time: Within 24 hours</p>
+        </div>
+        
+        <div class="emergency-contact">
+          <i class="fas fa-bolt"></i>
+          <strong>Urgent Query?</strong><br>
+          <a href="tel:+919869751264">Call Now: +91 98697 51264</a>
+        </div>
+      </div>
+
+      <!-- Contact Form Card -->
+      <div class="contact-form-card soft-card">
+        <h2><i class="fas fa-pen-alt"></i> Send a Message</h2>
+        <form id="contactForm">
+          <div style="position: relative;">
+            <input type="text" id="name" placeholder="Your Full Name *" required>
+          </div>
+          
+          <div style="position: relative;">
+            <input type="tel" id="number" placeholder="Phone Number *" required pattern="[0-9]{10}" title="Please enter a valid 10-digit mobile number">
+          </div>
+          
+          <div style="position: relative;">
+            <input type="email" id="email" placeholder="Email Address *" required>
+          </div>
+          
+          <select id="service" required>
+            <option value="">Select Service *</option>
+            <option value="residential">Residential Interior Design</option>
+            <option value="commercial">Commercial Space Design</option>
+            <option value="modular">Modular Kitchen</option>
+            <option value="consultation">Design Consultation</option>
+            <option value="renovation">Home Renovation</option>
+            <option value="office">Office Interior</option>
+          </select>
+          
+          <select id="budget">
+            <option value="">Select Budget Range (Optional)</option>
+            <option value="below-5">Below ₹5 Lakhs</option>
+            <option value="5-10">₹5 - ₹10 Lakhs</option>
+            <option value="10-20">₹10 - ₹20 Lakhs</option>
+            <option value="20-50">₹20 - ₹50 Lakhs</option>
+            <option value="above-50">Above ₹50 Lakhs</option>
+          </select>
+          
+          <textarea id="requirements" rows="5" placeholder="Tell me about your dream space... (e.g., room dimensions, style preference, color choices, timeline)" required></textarea>
+          
+          <div class="quick-response">
+            <i class="fas fa-clock"></i> We'll respond within 24 hours
+          </div>
+          
+          <button type="submit" class="btn-warm" id="submitBtn">
+            <i class="fas fa-paper-plane"></i> Send Message
+          </button>
+        </form>
+        <div id="formMessage"></div>
+      </div>
+    </div>
+
+    <!-- Service Area Map Section -->
+    <div class="map-section soft-card" data-aos="fade-up">
+      <h2><i class="fas fa-map-marker-alt"></i> Service Area</h2>
+      <p>Serving clients across India with personalized design solutions. Virtual consultations available worldwide.</p>
+      <div class="service-cities">
+        <span>Mumbai</span>
+        <span>Delhi NCR</span>
+        <span>Bangalore</span>
+        <span>Chennai</span>
+        <span>Kolkata</span>
+        <span>Hyderabad</span>
+        <span>Pune</span>
+        <span>Ahmedabad</span>
+        <span>Jaipur</span>
+        <span>Lucknow</span>
+        <span>Chandigarh</span>
+        <span>Goa</span>
+      </div>
+      <p style="margin-top: 1.5rem; font-size: 0.9rem;">
+        <i class="fas fa-globe"></i> Also serving: International clients via virtual consultation
+      </p>
+    </div>
+
+    <!-- FAQ Section -->
+    <div class="faq-section soft-card" data-aos="fade-up">
+      <h2><i class="fas fa-question-circle"></i> Frequently Asked Questions</h2>
+      <div class="faq-grid">
+        <div class="faq-item">
+          <div class="faq-question">
+            <i class="fas fa-chevron-right"></i> How soon can you start my project?
+          </div>
+          <div class="faq-answer">
+            Typically, we can start within 1-2 weeks after the initial consultation and agreement.
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">
+            <i class="fas fa-chevron-right"></i> Do you offer free consultation?
+          </div>
+          <div class="faq-answer">
+            Yes! The first consultation is absolutely free. We'll discuss your vision, requirements, and provide initial suggestions.
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">
+            <i class="fas fa-chevron-right"></i> What is your design process?
+          </div>
+          <div class="faq-answer">
+            Consultation → Concept Design → 3D Visualization → Execution → Final Reveal. We guide you through every step!
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">
+            <i class="fas fa-chevron-right"></i> Do you provide services outside India?
+          </div>
+          <div class="faq-answer">
+            Yes, we offer virtual consultations and can coordinate with local contractors for international projects.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-content">
+    <div class="footer-section">
+      <h4>Rakesh Vishwakarma</h4>
+      <p>Premium Interiors & Architecture Since 2002</p>
+    </div>
+    <div class="footer-section">
+      <h4>Quick Links</h4>
+      <a href="index.html">Home</a>
+      <a href="projects.html">Projects</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-section">
+      <h4>Contact Info</h4>
+      <p><i class="fas fa-phone"></i> <a href="tel:+919869751264">+91 98697 51264</a></p>
+      <p><i class="fas fa-envelope"></i> <a href="mailto:rakesh220582@gmail.com">rakesh220582@gmail.com</a></p>
+    </div>
+    <div class="footer-section">
+      <h4>Follow Us</h4>
+      <div class="footer-social">
+        <a href="https://instagram.com/home._interior._decor" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://wa.me/919869751264" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        <a href="mailto:rakesh220582@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Rakesh Vishwakarma — Interiors with heart. Since 2002, transforming homes into dreams.</p>
+  </div>
+</footer>
+
+<!-- WhatsApp Float Button -->
+<a href="https://wa.me/919869751264?text=Hi%20Rakesh%2C%20I%27m%20interested%20in%20your%20interior%20design%20services.%20Can%20we%20discuss%3F" 
+   class="whatsapp-float" target="_blank" aria-label="Chat on WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+  import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+  // Firebase configuration
+  const firebaseConfig = {
+    apiKey: "AIzaSyBNyNMCMxVywKsqmdGw2zMYfFiMT8xbTLM",
+    authDomain: "rakesh-interiordesigner.firebaseapp.com",
+    projectId: "rakesh-interiordesigner",
+    storageBucket: "rakesh-interiordesigner.firebasestorage.app",
+    messagingSenderId: "1007271631707",
+    appId: "1:1007271631707:web:2cdc7d50c0509e5cc4587e",
+    measurementId: "G-QMQRSZ1GSQ"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+  const inquiriesCollection = collection(db, 'inquiries');
+
+  // Initialize AOS
+  AOS.init({ duration: 700, once: true, offset: 100 });
+  
+  // Get form elements
+  const form = document.getElementById('contactForm');
+  const nameInput = document.getElementById('name');
+  const numberInput = document.getElementById('number');
+  const emailInput = document.getElementById('email');
+  const serviceSelect = document.getElementById('service');
+  const budgetSelect = document.getElementById('budget');
+  const requirementsTextarea = document.getElementById('requirements');
+  const submitBtn = document.getElementById('submitBtn');
+  const formMessage = document.getElementById('formMessage');
+  
+  // Real-time validation for phone number
+  numberInput.addEventListener('input', function(e) {
+    this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10);
+  });
+  
+  // Function to validate form
+  function validateForm() {
+    let isValid = true;
+    let errorMessage = '';
+    
+    // Reset border colors
+    [nameInput, numberInput, emailInput, serviceSelect, requirementsTextarea].forEach(field => {
+      field.style.borderColor = '#E2CEBC';
+    });
+    
+    if (!nameInput.value.trim()) {
+      isValid = false;
+      errorMessage = 'Please enter your name.';
+      nameInput.style.borderColor = '#f44336';
+    }
+    
+    if (!numberInput.value.trim()) {
+      isValid = false;
+      errorMessage = 'Please enter your phone number.';
+      numberInput.style.borderColor = '#f44336';
+    } else if (!/^\d{10}$/.test(numberInput.value.trim())) {
+      isValid = false;
+      errorMessage = 'Please enter a valid 10-digit mobile number.';
+      numberInput.style.borderColor = '#f44336';
+    }
+    
+    if (!emailInput.value.trim()) {
+      isValid = false;
+      errorMessage = 'Please enter your email address.';
+      emailInput.style.borderColor = '#f44336';
+    } else if (!/^\S+@\S+\.\S+$/.test(emailInput.value.trim())) {
+      isValid = false;
+      errorMessage = 'Please enter a valid email address.';
+      emailInput.style.borderColor = '#f44336';
+    }
+    
+    if (!serviceSelect.value) {
+      isValid = false;
+      errorMessage = 'Please select a service.';
+      serviceSelect.style.borderColor = '#f44336';
+    }
+    
+    if (!requirementsTextarea.value.trim()) {
+      isValid = false;
+      errorMessage = 'Please tell us about your requirements.';
+      requirementsTextarea.style.borderColor = '#f44336';
+    }
+    
+    return { isValid, errorMessage };
+  }
+  
+  // Function to show message
+  function showMessage(type, text) {
+    formMessage.innerHTML = `
+      <div class="form-${type}">
+        <i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-circle'}"></i> 
+        ${text}
+      </div>
+    `;
+    
+    // Auto scroll to message
+    formMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    
+    // Auto hide error after 5 seconds
+    if (type === 'error') {
+      setTimeout(() => {
+        if (formMessage.innerHTML.includes(text)) {
+          formMessage.innerHTML = '';
+        }
+      }, 5000);
+    }
+  }
+  
+  // Form submission handler
+  form.addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    // Clear previous message
+    formMessage.innerHTML = '';
+    
+    // Validate form
+    const { isValid, errorMessage } = validateForm();
+    
+    if (!isValid) {
+      showMessage('error', errorMessage);
+      return;
+    }
+    
+    // Disable button and show loading
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = '<span class="loading-spinner-small"></span> Sending...';
+    
+    // Prepare form data
+    const budget = budgetSelect.value;
+    const budgetText = budget ? budgetSelect.options[budgetSelect.selectedIndex].text : 'Not specified';
+    
+    const formData = {
+      name: nameInput.value.trim(),
+      phone: numberInput.value.trim(),
+      email: emailInput.value.trim(),
+      service: serviceSelect.options[serviceSelect.selectedIndex].text,
+      budget: budgetText,
+      requirements: requirementsTextarea.value.trim(),
+      status: 'new',
+      source: 'website_contact_form',
+      createdAt: serverTimestamp()
+    };
+    
+    try {
+      // Save to Firebase
+      const docRef = await addDoc(inquiriesCollection, formData);
+      
+      if (docRef.id) {
+        // Show success message
+        showMessage('success', `🎉 Thank you ${nameInput.value.trim().split(' ')[0]}! Your inquiry has been sent successfully. Rakesh will personally reach out within 24 hours.`);
+        
+        // Reset form
+        form.reset();
+      }
+    } catch (error) {
+      console.error('Error saving to Firebase:', error);
+      
+      // Fallback to localStorage if Firebase fails
+      try {
+        let inquiries = JSON.parse(localStorage.getItem('contact_inquiries') || '[]');
+        inquiries.push({ ...formData, timestamp: new Date().toISOString() });
+        localStorage.setItem('contact_inquiries', JSON.stringify(inquiries));
+        
+        showMessage('success', `🎉 Thank you ${nameInput.value.trim().split(' ')[0]}! Your inquiry has been saved. Rakesh will reach out within 24 hours.`);
+        form.reset();
+      } catch (fallbackError) {
+        showMessage('error', 'Unable to send message. Please try again or call us directly at +91 98697 51264.');
+      }
+    } finally {
+      // Reset button
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Message';
+    }
+  });
+  
+  // FAQ Accordion functionality
+  document.querySelectorAll('.faq-question').forEach(question => {
+    question.addEventListener('click', () => {
+      const faqItem = question.parentElement;
+      const answer = faqItem.querySelector('.faq-answer');
+      const icon = question.querySelector('i');
+      
+      // Close other FAQs
+      document.querySelectorAll('.faq-item').forEach(item => {
+        if (item !== faqItem) {
+          item.classList.remove('active');
+          item.querySelector('.faq-answer').style.display = 'none';
+          const otherIcon = item.querySelector('.faq-question i');
+          if (otherIcon) otherIcon.style.transform = 'rotate(0deg)';
+        }
+      });
+      
+      // Toggle current FAQ
+      faqItem.classList.toggle('active');
+      if (answer.style.display === 'block') {
+        answer.style.display = 'none';
+        icon.style.transform = 'rotate(0deg)';
+      } else {
+        answer.style.display = 'block';
+        icon.style.transform = 'rotate(90deg)';
+      }
+    });
+  });
+</script>
+<script src="script.js"></script>
+</body>
+</html>

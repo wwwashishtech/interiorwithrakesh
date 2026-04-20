@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Our Projects | Rakesh Vishwakarma Interior Designs | Portfolio Showcase</title>
+  <meta name="description" content="Explore our portfolio of 500+ successful interior design projects including living rooms, kitchens, bedrooms, and more. Get inspired for your dream home.">
+  <meta name="keywords" content="interior design portfolio, home renovation projects, modular kitchen designs, bedroom interiors, living room designs">
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    /* Projects page specific styles */
+    .projects-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    
+    .filter-section {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 48px;
+      margin-bottom: 2rem;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+    }
+    
+    .search-bar {
+      position: relative;
+      max-width: 400px;
+      margin: 0 auto 1.5rem;
+    }
+    
+    .search-bar input {
+      width: 100%;
+      padding: 12px 20px 12px 45px;
+      border-radius: 50px;
+      border: 1.5px solid #E2CEBC;
+      background: #FEF7F0;
+      font-family: inherit;
+      transition: all 0.2s;
+    }
+    
+    .search-bar input:focus {
+      outline: none;
+      border-color: #C28254;
+      box-shadow: 0 0 0 3px rgba(194,130,84,0.1);
+    }
+    
+    .search-bar i {
+      position: absolute;
+      left: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #C28254;
+    }
+    
+    .project-filters {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-bottom: 1rem;
+    }
+    
+    .filter-btn {
+      background: #F3E3D5;
+      border: none;
+      padding: 0.7rem 1.5rem;
+      border-radius: 40px;
+      cursor: pointer;
+      font-weight: 500;
+      color: #4A3B2E;
+      transition: all 0.3s ease;
+    }
+    
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: #C28254;
+      color: white;
+      transform: translateY(-2px);
+    }
+    
+    .project-stats {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+    
+    .stat-chip {
+      background: #FEF7F0;
+      padding: 0.5rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      color: #A66F42;
+    }
+    
+    .stat-chip i {
+      margin-right: 0.5rem;
+    }
+    
+    .project-card {
+      position: relative;
+      cursor: pointer;
+    }
+    
+    .project-badge {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      background: #C28254;
+      color: white;
+      padding: 0.3rem 1rem;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      z-index: 1;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    
+    .view-details-btn {
+      background: none;
+      border: none;
+      color: #C28254;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: 0.2s;
+    }
+    
+    .view-details-btn:hover {
+      gap: 0.8rem;
+      color: #A86E44;
+    }
+    
+    .no-results {
+      text-align: center;
+      padding: 3rem;
+      background: white;
+      border-radius: 48px;
+    }
+    
+    .no-results i {
+      font-size: 3rem;
+      color: #C28254;
+      margin-bottom: 1rem;
+    }
+    
+    .loading-spinner {
+      text-align: center;
+      padding: 3rem;
+    }
+    
+    .loading-spinner i {
+      font-size: 3rem;
+      color: #C28254;
+      animation: spin 1s linear infinite;
+    }
+    
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    
+    @media (max-width: 768px) {
+      .project-filters {
+        gap: 0.5rem;
+      }
+      
+      .filter-btn {
+        padding: 0.5rem 1rem;
+        font-size: 0.85rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="bg-warm"></div>
+<div class="subtle-pattern"></div>
+
+<header>
+  <div class="brand">RAKESH VISHWAKARMA<br><span>Interior Designer & Architect</span></div>
+  <button class="menu-btn" onclick="toggleSidebar()" aria-label="Menu"><i class="fas fa-leaf"></i></button>
+</header>
+
+<nav id="sidebar" class="sidebar">
+  <button class="close-btn" onclick="toggleSidebar()" aria-label="Close">✕</button>
+  <ul>
+    <li><a href="index.html" onclick="toggleSidebar()"><i class="fas fa-home"></i> Home</a></li>
+    <li><a href="projects.html" onclick="toggleSidebar()"><i class="fas fa-palette"></i> Our Work</a></li>
+    <li><a href="gallery.html" onclick="toggleSidebar()"><i class="fas fa-camera"></i> Studio Gallery</a></li>
+    <li><a href="about.html" onclick="toggleSidebar()"><i class="fas fa-user-astronaut"></i> About Rakesh</a></li>
+    <li><a href="contact.html" onclick="toggleSidebar()"><i class="fas fa-envelope"></i> Contact</a></li>
+    <li><a href="admin.html" onclick="toggleSidebar()"><i class="fas fa-key"></i> Admin Zone</a></li>
+  </ul>
+  <div class="sidebar-footer">
+    <p style="font-size: 0.8rem; color: #9B7B5C; margin-top: 2rem; text-align: center;">
+      <i class="fas fa-phone-alt"></i> +91 98697 51264<br>
+      <i class="fas fa-envelope"></i> rakesh220582@gmail.com
+    </p>
+  </div>
+</nav>
+
+<main>
+  <div class="container">
+    <div class="page-header" data-aos="fade-up">
+      <h1 class="page-title">Our Portfolio</h1>
+      <p class="page-subtitle">Explore our finest creations</p>
+    </div>
+
+    <!-- Filter Section -->
+    <div class="filter-section" data-aos="fade-up">
+      <!-- Search Bar -->
+      <div class="search-bar">
+        <i class="fas fa-search"></i>
+        <input type="text" id="searchProjects" placeholder="Search projects by name or description...">
+      </div>
+      
+      <!-- Category Filters -->
+      <div class="project-filters">
+        <button class="filter-btn active" data-filter="all">All Projects</button>
+        <button class="filter-btn" data-filter="living">Living Room</button>
+        <button class="filter-btn" data-filter="kitchen">Kitchen</button>
+        <button class="filter-btn" data-filter="bedroom">Bedroom</button>
+        <button class="filter-btn" data-filter="office">Office Space</button>
+        <button class="filter-btn" data-filter="bathroom">Bathroom</button>
+      </div>
+      
+      <!-- Project Statistics -->
+      <div class="project-stats">
+        <div class="stat-chip">
+          <i class="fas fa-layer-group"></i> <span id="totalProjects">0</span> Total Projects
+        </div>
+        <div class="stat-chip">
+          <i class="fas fa-tag"></i> <span id="displayCount">0</span> Displaying
+        </div>
+        <div class="stat-chip">
+          <i class="fas fa-clock"></i> <span id="lastUpdated">Loading...</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Projects Grid -->
+    <div id="allProjectsGrid" class="project-grid">
+      <div class="loading-spinner">
+        <i class="fas fa-spinner"></i>
+        <p>Loading amazing projects...</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-content">
+    <div class="footer-section">
+      <h4>Rakesh Vishwakarma</h4>
+      <p>Premium Interiors & Architecture Since 2002</p>
+    </div>
+    <div class="footer-section">
+      <h4>Quick Links</h4>
+      <a href="index.html">Home</a>
+      <a href="projects.html">Projects</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-section">
+      <h4>Contact Info</h4>
+      <p><i class="fas fa-phone"></i> <a href="tel:+919869751264">+91 98697 51264</a></p>
+      <p><i class="fas fa-envelope"></i> <a href="mailto:rakesh220582@gmail.com">rakesh220582@gmail.com</a></p>
+    </div>
+    <div class="footer-section">
+      <h4>Follow Us</h4>
+      <div class="footer-social">
+        <a href="https://instagram.com/home._interior._decor" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://wa.me/919869751264" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        <a href="mailto:rakesh220582@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Rakesh Vishwakarma — Interiors with heart. Since 2002, transforming homes into dreams.</p>
+  </div>
+</footer>
+
+<!-- Project Detail Modal -->
+<div id="projectModal" class="project-modal">
+  <div class="modal-container">
+    <div class="modal-close">&times;</div>
+    <div class="modal-images">
+      <img id="modalImg1" src="" alt="Project view 1">
+      <img id="modalImg2" src="" alt="Project view 2">
+    </div>
+    <div class="modal-content">
+      <h2 id="modalTitle"></h2>
+      <span class="modal-category" id="modalCategory"></span>
+      <p class="modal-description" id="modalDescription"></p>
+      <div class="modal-footer">
+        <a href="#" id="modalInstaLink" class="insta-link-modal" target="_blank">
+          <i class="fab fa-instagram"></i> View on Instagram
+        </a>
+        <a href="contact.html" class="enquiry-btn">
+          <i class="fas fa-envelope"></i> Enquire About This Project
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="projects-data.js"></script>
+<script src="script.js"></script>
+<script>
+  AOS.init({ duration: 700, once: true, offset: 100 });
+  
+  let currentFilter = 'all';
+  let currentSearchTerm = '';
+  let allProjects = [];
+  
+  // Load all projects from Firebase via projects-data.js
+  async function loadAllProjects() {
+    const grid = document.getElementById('allProjectsGrid');
+    grid.innerHTML = '<div class="loading-spinner"><i class="fas fa-spinner"></i><p>Loading amazing projects...</p></div>';
+    
+    try {
+      // Get projects from the global projects-data.js
+      allProjects = getProjects();
+      
+      if (!allProjects || allProjects.length === 0) {
+        grid.innerHTML = '<div class="no-results"><i class="fas fa-folder-open"></i><h3>No projects yet</h3><p>Check back soon for amazing designs!</p></div>';
+        document.getElementById('totalProjects').innerText = '0';
+        return;
+      }
+      
+      document.getElementById('totalProjects').innerText = allProjects.length;
+      document.getElementById('lastUpdated').innerHTML = `<i class="fas fa-sync-alt"></i> Live from Cloud`;
+      
+      applyFiltersAndSearch();
+      
+    } catch (error) {
+      console.error('Error loading projects:', error);
+      grid.innerHTML = '<div class="no-results"><i class="fas fa-exclamation-triangle"></i><h3>Unable to load projects</h3><p>Please refresh the page or try again later.</p></div>';
+    }
+  }
+  
+  // Apply filters and search
+  function applyFiltersAndSearch() {
+    let filtered = [...allProjects];
+    
+    // Apply category filter
+    if (currentFilter !== 'all') {
+      filtered = filtered.filter(p => p.category === currentFilter);
+    }
+    
+    // Apply search
+    if (currentSearchTerm) {
+      const searchLower = currentSearchTerm.toLowerCase();
+      filtered = filtered.filter(p => 
+        (p.title && p.title.toLowerCase().includes(searchLower)) || 
+        (p.description && p.description.toLowerCase().includes(searchLower))
+      );
+    }
+    
+    // Update display count
+    document.getElementById('displayCount').innerText = filtered.length;
+    
+    // Render projects
+    renderProjectsWithModal(filtered);
+  }
+  
+  // Render projects with modal functionality
+  function renderProjectsWithModal(projects) {
+    const grid = document.getElementById("allProjectsGrid");
+    
+    if (projects.length === 0) {
+      grid.innerHTML = `
+        <div class="no-results">
+          <i class="fas fa-search"></i>
+          <h3>No projects found</h3>
+          <p>Try adjusting your search or filter criteria</p>
+          <button class="btn-warm" onclick="resetFilters()" style="margin-top: 1rem;">Reset Filters</button>
+        </div>
+      `;
+      return;
+    }
+    
+    let html = "";
+    projects.forEach((p, index) => {
+      const categoryName = getCategoryDisplayName(p.category);
+      html += `<div class="project-card" data-aos="fade-up" data-aos-delay="${(index % 6) * 50}" data-project-id="${p.id}">
+          <div class="project-badge">${categoryName}</div>
+          <div class="project-img-dual">
+            <img src="${p.img1 || 'https://placehold.co/800x500?text=Beautiful+Space'}" 
+                 onerror="this.src='https://placehold.co/800x500?text=Interior+Design'"
+                 alt="${escapeHtml(p.title)}">
+            <img src="${p.img2 || 'https://placehold.co/800x500?text=Home+Decor'}" 
+                 onerror="this.src='https://placehold.co/800x500?text=Luxury+Living'"
+                 alt="${escapeHtml(p.title)} - view 2">
+          </div>
+          <h3>${escapeHtml(p.title)}</h3>
+          <p style="padding:0 1rem 0.5rem;">${escapeHtml((p.description || '').substring(0, 100))}${(p.description || '').length > 100 ? '...' : ''}</p>
+          <div style="padding: 0 1rem 1rem;">
+            <button class="view-details-btn" data-id="${p.id}" style="background: none; border: none; color: #C28254; font-weight: 600; cursor: pointer;">
+              View Details <i class="fas fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>`;
+    });
+    grid.innerHTML = html;
+    
+    // Add click handlers for view details buttons
+    document.querySelectorAll('.view-details-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const id = btn.getAttribute('data-id');
+        const project = projects.find(p => p.id == id);
+        if (project) {
+          openProjectModal(project);
+        }
+      });
+    });
+    
+    // Add click handlers for project cards
+    document.querySelectorAll('.project-card').forEach(card => {
+      card.addEventListener('click', (e) => {
+        if (!e.target.closest('.view-details-btn')) {
+          const id = card.querySelector('.view-details-btn')?.getAttribute('data-id');
+          const project = projects.find(p => p.id == id);
+          if (project) {
+            openProjectModal(project);
+          }
+        }
+      });
+    });
+    
+    if (window.AOS) AOS.refresh();
+  }
+  
+  // Get category display name
+  function getCategoryDisplayName(category) {
+    const names = {
+      'living': 'Living Room',
+      'kitchen': 'Kitchen',
+      'bedroom': 'Bedroom',
+      'office': 'Office Space',
+      'bathroom': 'Bathroom',
+      'all': 'Featured'
+    };
+    return names[category] || category || 'Featured';
+  }
+  
+  // Reset filters
+  window.resetFilters = function() {
+    currentFilter = 'all';
+    currentSearchTerm = '';
+    const searchInput = document.getElementById('searchProjects');
+    if (searchInput) searchInput.value = '';
+    
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.classList.remove('active');
+      if (btn.getAttribute('data-filter') === 'all') {
+        btn.classList.add('active');
+      }
+    });
+    applyFiltersAndSearch();
+  }
+  
+  // Setup event listeners
+  function setupEventListeners() {
+    // Filter buttons
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.getAttribute('data-filter');
+        applyFiltersAndSearch();
+      });
+    });
+    
+    // Search input with debounce
+    const searchInput = document.getElementById('searchProjects');
+    let searchTimeout;
+    searchInput.addEventListener('input', (e) => {
+      clearTimeout(searchTimeout);
+      searchTimeout = setTimeout(() => {
+        currentSearchTerm = e.target.value;
+        applyFiltersAndSearch();
+      }, 300);
+    });
+  }
+  
+  // Escape HTML helper
+  function escapeHtml(str) {
+    if (!str) return '';
+    const div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
+  }
+  
+  // Initialize page
+  async function init() {
+    await loadAllProjects();
+    setupEventListeners();
+  }
+  
+  // Start initialization
+  init();
+</script>
+</body>
+</html>
+
+
+
+
+
+

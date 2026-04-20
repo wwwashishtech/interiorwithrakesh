@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Rakesh Vishwakarma | Premium Interiors & Architecture — Since 2002</title>
+  <meta name="description" content="Rakesh Vishwakarma - Premium Interior Designer & Architect since 2002. Transforming homes into magical spaces with 500+ happy clients across India.">
+  <meta name="keywords" content="interior designer, architect, home decor, modular kitchen, residential design">
+  <meta name="author" content="Rakesh Vishwakarma">
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    /* Additional inline styles for better loading experience */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    .loading-spinner {
+      text-align: center;
+      padding: 2rem;
+      color: #C28254;
+    }
+    .loading-spinner i {
+      font-size: 2rem;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .error-message {
+      text-align: center;
+      padding: 2rem;
+      color: #d9534f;
+      background: #f2dede;
+      border-radius: 48px;
+      margin: 1rem 0;
+    }
+    .toast-notification {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #A66F42;
+      color: white;
+      padding: 1rem 1.5rem;
+      border-radius: 50px;
+      z-index: 2000;
+      animation: slideIn 0.3s ease-out;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    @keyframes slideIn {
+      from {
+        transform: translateX(100%);
+        opacity: 0;
+      }
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+    .hero-section {
+      min-height: 80vh;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: radial-gradient(circle at 50% 50%, rgba(194,130,84,0.05) 0%, transparent 100%);
+      pointer-events: none;
+    }
+    
+    /* Business Card Styles */
+    .business-card-section {
+      margin: 4rem 0;
+    }
+    
+    .business-card {
+      background: linear-gradient(135deg, #FFF8F0 0%, #FEEBDD 100%);
+      border-radius: 48px;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+      border: 1px solid #E7D5C0;
+    }
+    
+    .business-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, rgba(194,130,84,0.08) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    
+    .business-card-content {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 2rem;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+    
+    .business-icon {
+      background: #C28254;
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 20px rgba(194,130,84,0.3);
+    }
+    
+    .business-icon i {
+      font-size: 2.5rem;
+      color: white;
+    }
+    
+    .business-info {
+      flex: 1;
+    }
+    
+    .business-info h3 {
+      font-size: 1.5rem;
+      color: #A66F42;
+      margin-bottom: 0.5rem;
+      font-family: 'Cormorant Garamond', serif;
+    }
+    
+    .business-info .title {
+      font-weight: 600;
+      color: #C28254;
+      margin-bottom: 0.8rem;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+    }
+    
+    .business-address {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.8rem;
+      color: #5E4B38;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      margin-top: 0.5rem;
+    }
+    
+    .business-address i {
+      color: #C28254;
+      margin-top: 3px;
+    }
+    
+    .business-actions {
+      display: flex;
+      gap: 1rem;
+    }
+    
+    .business-btn {
+      background: white;
+      border: 1px solid #C28254;
+      color: #C28254;
+      padding: 0.8rem 1.5rem;
+      border-radius: 40px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    .business-btn:hover {
+      background: #C28254;
+      color: white;
+      transform: translateY(-2px);
+    }
+    
+    /* Why Choose Section */
+    .why-choose-section {
+      margin: 4rem 0;
+    }
+    
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    
+    .feature-card {
+      background: white;
+      padding: 2rem;
+      border-radius: 32px;
+      text-align: center;
+      transition: all 0.3s ease;
+      border: 1px solid #F0E2D6;
+    }
+    
+    .feature-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+    
+    .feature-card i {
+      font-size: 2.5rem;
+      color: #C28254;
+      margin-bottom: 1rem;
+    }
+    
+    .feature-card h3 {
+      margin-bottom: 0.8rem;
+      color: #2C2C2C;
+    }
+    
+    .feature-card p {
+      color: #5E4B38;
+      line-height: 1.5;
+    }
+    
+    /* CTA Banner */
+    .cta-banner {
+      margin: 3rem 0 4rem;
+      padding: 3rem;
+      text-align: center;
+      background: linear-gradient(135deg, #FFF8F0 0%, #FEEBDD 100%);
+    }
+    
+    .cta-content h2 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      color: #2C2C2C;
+    }
+    
+    .cta-content p {
+      color: #5E4B38;
+      margin-bottom: 1.5rem;
+    }
+    
+    /* Testimonials Section */
+    .testimonials-section {
+      margin: 4rem 0;
+    }
+    
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    
+    .testimonial-card {
+      background: white;
+      padding: 2rem;
+      border-radius: 32px;
+      border: 1px solid #F0E2D6;
+      transition: all 0.3s ease;
+    }
+    
+    .testimonial-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    }
+    
+    .testimonial-card i {
+      font-size: 2rem;
+      color: #C28254;
+      margin-bottom: 1rem;
+    }
+    
+    .testimonial-card p {
+      color: #5E4B38;
+      line-height: 1.6;
+      margin-bottom: 1rem;
+      font-style: italic;
+    }
+    
+    .testimonial-card h4 {
+      color: #A66F42;
+      font-weight: 600;
+    }
+    
+    .rating {
+      margin-top: 0.8rem;
+      color: #FFD700;
+    }
+    
+    /* Partners Section */
+    .partners-section {
+      margin: 4rem 0;
+      text-align: center;
+    }
+    
+    .partners-grid {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 3rem;
+      margin-top: 2rem;
+      align-items: center;
+    }
+    
+    .partner-item {
+      opacity: 0.6;
+      transition: opacity 0.3s ease;
+      text-align: center;
+    }
+    
+    .partner-item:hover {
+      opacity: 1;
+    }
+    
+    .partner-item i {
+      font-size: 3rem;
+      color: #A66F42;
+    }
+    
+    .partner-item span {
+      display: block;
+      margin-top: 0.5rem;
+      font-weight: 500;
+      color: #9B7B5C;
+    }
+    
+    /* Newsletter Section */
+    .newsletter-section {
+      margin: 4rem 0;
+      padding: 3rem;
+      text-align: center;
+      background: linear-gradient(135deg, #A66F42 0%, #C28254 100%);
+      color: white;
+      border-radius: 48px;
+    }
+    
+    .newsletter-section h2 {
+      color: white;
+      margin-bottom: 1rem;
+    }
+    
+    .newsletter-section p {
+      margin-bottom: 1.5rem;
+      opacity: 0.95;
+    }
+    
+    .newsletter-form {
+      display: flex;
+      gap: 1rem;
+      max-width: 500px;
+      margin: 0 auto;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    
+    .newsletter-form input {
+      flex: 1;
+      padding: 12px 20px;
+      border-radius: 50px;
+      border: none;
+      font-family: inherit;
+      min-width: 200px;
+    }
+    
+    .newsletter-form input:focus {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(255,255,255,0.3);
+    }
+    
+    .newsletter-form button {
+      margin: 0;
+      background: #2C2C2C;
+    }
+    
+    .newsletter-form button:hover {
+      background: #1a1a1a;
+    }
+    
+    /* Footer */
+    footer {
+      background: #2C2C2C;
+      color: #D4C5B5;
+      margin-top: 4rem;
+    }
+    
+    .footer-content {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 3rem 2rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+    
+    .footer-section h4 {
+      color: #C28254;
+      margin-bottom: 1rem;
+      font-size: 1.2rem;
+    }
+    
+    .footer-section p {
+      line-height: 1.6;
+      margin-bottom: 0.5rem;
+    }
+    
+    .footer-section a {
+      color: #D4C5B5;
+      text-decoration: none;
+      display: block;
+      margin-bottom: 0.5rem;
+      transition: all 0.2s;
+    }
+    
+    .footer-section a:hover {
+      color: #C28254;
+      transform: translateX(5px);
+    }
+    
+    .footer-social {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    
+    .footer-social a {
+      display: inline-block;
+      font-size: 1.5rem;
+    }
+    
+    .footer-bottom {
+      text-align: center;
+      padding: 1.5rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      font-size: 0.9rem;
+    }
+    
+    /* Back to Top Button */
+    .back-to-top {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #C28254;
+      color: white;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+    
+    .back-to-top.show {
+      opacity: 1;
+      visibility: visible;
+    }
+    
+    .back-to-top:hover {
+      background: #A86E44;
+      transform: translateY(-3px);
+    }
+    
+    /* Loading Spinner Small */
+    .loading-spinner-small {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 2px solid #f3f3f3;
+      border-top: 2px solid #C28254;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin-right: 8px;
+    }
+    
+    @media (max-width: 768px) {
+      .hero-section {
+        min-height: 70vh;
+      }
+      
+      .cta-banner {
+        padding: 2rem;
+      }
+      
+      .cta-content h2 {
+        font-size: 1.5rem;
+      }
+      
+      .footer-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      
+      .footer-social {
+        justify-content: center;
+      }
+      
+      .back-to-top {
+        bottom: 20px;
+        right: 20px;
+        width: 40px;
+        height: 40px;
+      }
+      
+      .business-card-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 1rem;
+      }
+      
+      .business-address {
+        justify-content: center;
+        text-align: center;
+      }
+      
+      .business-actions {
+        justify-content: center;
+      }
+      
+      .business-icon {
+        margin: 0 auto;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="bg-warm"></div>
+<div class="subtle-pattern"></div>
+
+<header>
+  <div class="brand">RAKESH VISHWAKARMA<br><span>Interior Designer & Architect</span></div>
+  <button class="menu-btn" onclick="toggleSidebar()" aria-label="Menu"><i class="fas fa-leaf"></i></button>
+</header>
+
+<nav id="sidebar" class="sidebar">
+  <button class="close-btn" onclick="toggleSidebar()" aria-label="Close">✕</button>
+  <ul>
+    <li><a href="index.html" onclick="toggleSidebar()"><i class="fas fa-home"></i> Home</a></li>
+    <li><a href="projects.html" onclick="toggleSidebar()"><i class="fas fa-palette"></i> Our Work</a></li>
+    <li><a href="gallery.html" onclick="toggleSidebar()"><i class="fas fa-camera"></i> Studio Gallery</a></li>
+    <li><a href="about.html" onclick="toggleSidebar()"><i class="fas fa-user-astronaut"></i> About Rakesh</a></li>
+    <li><a href="contact.html" onclick="toggleSidebar()"><i class="fas fa-envelope"></i> Contact</a></li>
+    <li><a href="admin.html" onclick="toggleSidebar()"><i class="fas fa-key"></i> Admin Zone</a></li>
+  </ul>
+  <div class="sidebar-footer">
+    <p style="font-size: 0.8rem; color: #9B7B5C; margin-top: 2rem; text-align: center;">
+      <i class="fas fa-phone-alt"></i> +91 98697 51264<br>
+      <i class="fas fa-envelope"></i> rakesh220582@gmail.com
+    </p>
+  </div>
+</nav>
+
+<main>
+  <div class="container" id="home">
+    <div class="hero-section" data-aos="fade-up">
+      <div class="hero-text">
+        <h1>Make your home feel like <span class="highlight">pure magic</span></h1>
+        <div class="hero-designer">— Rakesh Vishwakarma —</div>
+        <p style="max-width: 620px; margin: 1rem auto; color: #5E4B38;">23 years of turning simple spaces into warm, stylish, and happy homes. Luxury with a soul.</p>
+        <button class="btn-warm" onclick="window.location.href='contact.html'"><i class="fas fa-heart"></i> Start your dream project</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Featured Projects Preview -->
+  <div class="container">
+    <div class="section-title">✨ Featured designs ✨</div>
+    <div id="featuredProjectsGrid" class="project-grid">
+      <div class="loading-spinner">
+        <i class="fas fa-spinner"></i>
+        <p>Loading stunning designs...</p>
+      </div>
+    </div>
+    <div style="text-align: center; margin: 2rem 0;">
+      <button class="btn-warm" onclick="window.location.href='projects.html'">View All Projects →</button>
+    </div>
+  </div>
+
+  <!-- Quick Stats - Animated counters -->
+  <div class="container">
+    <div class="stats-section soft-card" data-aos="zoom-in">
+      <div class="stats-grid">
+        <div class="stat-item">
+          <i class="fas fa-home"></i>
+          <h3 class="counter" data-target="500">0</h3>
+          <p>Happy Homes</p>
+        </div>
+        <div class="stat-item">
+          <i class="fas fa-trophy"></i>
+          <h3 class="counter" data-target="23">0</h3>
+          <p>Years Experience</p>
+        </div>
+        <div class="stat-item">
+          <i class="fas fa-smile"></i>
+          <h3 class="counter" data-target="100">0</h3>
+          <p>Client Satisfaction</p>
+          <p style="font-size: 0.8rem;">% Happy Clients</p>
+        </div>
+        <div class="stat-item">
+          <i class="fas fa-map-marker-alt"></i>
+          <h3>Pan India</h3>
+          <p>Service Available</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Business Card Section -->
+  <div class="container business-card-section" data-aos="fade-up">
+    <div class="business-card">
+      <div class="business-card-content">
+        <div class="business-icon">
+          <i class="fas fa-id-card"></i>
+        </div>
+        <div class="business-info">
+          <h3>Rakesh Vishwakarma</h3>
+          <div class="title">INTERIOR DESIGNER & ARCHITECT</div>
+          <div class="business-address">
+            <i class="fas fa-map-marker-alt"></i>
+            <span>D Wing, Orchid Plaza, S V Road Opposite Movie Time Theater, Maratha Colony, Dahisar East, Mumbai, Maharashtra 400068.</span>
+          </div>
+        </div>
+        <div class="business-actions">
+          <a href="https://maps.google.com/?q=D+Wing+Orchid+Plaza+S+V+Road+Dahisar+East+Mumbai" target="_blank" class="business-btn">
+            <i class="fas fa-directions"></i> Get Directions
+          </a>
+          <a href="contact.html" class="business-btn">
+            <i class="fas fa-phone-alt"></i> Contact
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Why Choose Us Section -->
+  <div class="container">
+    <div class="why-choose-section" data-aos="fade-up">
+      <h2 class="section-title">Why Choose Rakesh Vishwakarma?</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <i class="fas fa-drafting-compass"></i>
+          <h3>Custom Designs</h3>
+          <p>Every home is unique, and so is our design approach. Tailored solutions that reflect your personality.</p>
+        </div>
+        <div class="feature-card">
+          <i class="fas fa-clock"></i>
+          <h3>On-Time Delivery</h3>
+          <p>We respect your time and deliver projects within committed deadlines without compromising quality.</p>
+        </div>
+        <div class="feature-card">
+          <i class="fas fa-hand-holding-usd"></i>
+          <h3>Budget Friendly</h3>
+          <p>Luxury doesn't have to break the bank. Get premium designs at competitive prices.</p>
+        </div>
+        <div class="feature-card">
+          <i class="fas fa-headset"></i>
+          <h3>24/7 Support</h3>
+          <p>Round-the-clock assistance for all your queries and concerns, even after project completion.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Testimonials Section -->
+  <div class="container">
+    <div class="testimonials-section" data-aos="fade-up">
+      <h2 class="section-title">What Our Clients Say</h2>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <i class="fas fa-quote-left"></i>
+          <p>Rakesh transformed our small apartment into a spacious, elegant home. His attention to detail is remarkable! The team was professional and delivered ahead of schedule.</p>
+          <h4>Priya Sharma</h4>
+          <div class="rating">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <i class="fas fa-quote-left"></i>
+          <p>The modular kitchen he designed is not just beautiful but super functional. Cooking has become a joy! Highly recommend Rakesh for any home project.</p>
+          <h4>Amit Patel</h4>
+          <div class="rating">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <i class="fas fa-quote-left"></i>
+          <p>Professional, creative, and incredibly warm to work with. Rakesh understood our vision perfectly and brought it to life beyond our expectations.</p>
+          <h4>Neha Gupta</h4>
+          <div class="rating">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Partners Section -->
+  <div class="container">
+    <div class="partners-section" data-aos="fade-up">
+      <h2 class="section-title">Trusted Partners</h2>
+      <div class="partners-grid">
+        <div class="partner-item">
+          <i class="fas fa-couch"></i>
+          <span>Furniture Brands</span>
+        </div>
+        <div class="partner-item">
+          <i class="fas fa-paint-roller"></i>
+          <span>Paint Companies</span>
+        </div>
+        <div class="partner-item">
+          <i class="fas fa-lightbulb"></i>
+          <span>Lighting Experts</span>
+        </div>
+        <div class="partner-item">
+          <i class="fas fa-tools"></i>
+          <span>Contractors</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Call to Action Banner -->
+  <div class="container">
+    <div class="cta-banner soft-card" data-aos="fade-up">
+      <div class="cta-content">
+        <h2>Ready to Transform Your Space?</h2>
+        <p>Get a free consultation and design estimate from Rakesh himself</p>
+        <button class="btn-warm" onclick="window.location.href='contact.html'"><i class="fas fa-calendar-check"></i> Book Free Consultation</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Newsletter Section -->
+  <div class="container">
+    <div class="newsletter-section" data-aos="fade-up">
+      <h2><i class="fas fa-envelope-open-text"></i> Subscribe to Our Newsletter</h2>
+      <p>Get design tips, trend updates, and exclusive offers directly in your inbox</p>
+      <form class="newsletter-form" id="homeNewsletterForm">
+        <input type="email" placeholder="Enter your email address" required>
+        <button type="submit" class="btn-warm">Subscribe</button>
+      </form>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-content">
+    <div class="footer-section">
+      <h4>Rakesh Vishwakarma</h4>
+      <p>Premium Interiors & Architecture Since 2002</p>
+      <p>Transforming homes into dreams with love and expertise.</p>
+    </div>
+    <div class="footer-section">
+      <h4>Quick Links</h4>
+      <a href="index.html">Home</a>
+      <a href="projects.html">Projects</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="gallery.html">Gallery</a>
+    </div>
+    <div class="footer-section">
+      <h4>Contact Info</h4>
+      <p><i class="fas fa-phone"></i> <a href="tel:+919869751264">+91 98697 51264</a></p>
+      <p><i class="fas fa-envelope"></i> <a href="mailto:rakesh220582@gmail.com">rakesh220582@gmail.com</a></p>
+      <p><i class="fas fa-clock"></i> Mon-Sat: 10AM - 7PM</p>
+    </div>
+    <div class="footer-section">
+      <h4>Follow Us</h4>
+      <div class="footer-social">
+        <a href="https://instagram.com/home._interior._decor" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://wa.me/919869751264" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        <a href="mailto:rakesh220582@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Rakesh Vishwakarma — Interiors with heart. Since 2002, transforming homes into dreams.</p>
+  </div>
+</footer>
+
+<!-- Back to Top Button -->
+<div class="back-to-top" id="backToTop">
+  <i class="fas fa-arrow-up"></i>
+</div>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="projects-data.js"></script>
+<script src="script.js"></script>
+<script>
+  // Initialize AOS
+  AOS.init({ duration: 700, once: true, offset: 100 });
+  
+  // Function to load featured projects with error handling
+  async function loadFeaturedProjects() {
+    const grid = document.getElementById('featuredProjectsGrid');
+    
+    try {
+      if (typeof getProjects !== 'function') {
+        throw new Error('Projects data not loaded properly');
+      }
+      
+      const projects = getProjects();
+      
+      if (!projects || projects.length === 0) {
+        grid.innerHTML = '<div class="error-message"><i class="fas fa-exclamation-circle"></i> No projects found. Check back soon for amazing designs!</div>';
+        return;
+      }
+      
+      const featured = projects.slice(0, 3);
+      
+      if (featured.length === 0) {
+        grid.innerHTML = '<div class="error-message">✨ New projects coming soon. Stay tuned!</div>';
+        return;
+      }
+      
+      if (typeof renderFeaturedProjects === 'function') {
+        renderFeaturedProjects(featured);
+      } else {
+        renderProjectsFallback(featured, grid);
+      }
+      
+    } catch (error) {
+      console.error('Error loading projects:', error);
+      grid.innerHTML = '<div class="error-message"><i class="fas fa-exclamation-triangle"></i> Unable to load projects. Please refresh the page or check back later.</div>';
+    }
+  }
+  
+  // Fallback rendering function
+  function renderProjectsFallback(projects, gridElement) {
+    let html = '';
+    projects.forEach(p => {
+      html += `<div class="project-card" data-aos="fade-up">
+          <div class="project-img-dual">
+            <img src="${p.img1 || 'https://placehold.co/800x500?text=Beautiful+Space'}" 
+                 onerror="this.src='https://placehold.co/800x500?text=Interior+Design'"
+                 alt="${escapeHtml(p.title)}">
+            <img src="${p.img2 || 'https://placehold.co/800x500?text=Home+Decor'}" 
+                 onerror="this.src='https://placehold.co/800x500?text=Luxury+Living'"
+                 alt="${escapeHtml(p.title)} - view 2">
+          </div>
+          <h3>${escapeHtml(p.title)}</h3>
+          <p style="padding:0 1rem 0.5rem;">${escapeHtml(p.description)}</p>
+          ${p.insta ? `<a href="${p.insta}" target="_blank" class="insta-link" rel="noopener noreferrer"><i class="fab fa-instagram"></i> See on Instagram →</a>` : ''}
+        </div>`;
+    });
+    gridElement.innerHTML = html;
+    
+    if (window.AOS) {
+      AOS.refresh();
+    }
+  }
+  
+  // Counter animation for stats
+  function animateCounters() {
+    const counters = document.querySelectorAll('.counter');
+    const speed = 200;
+    
+    counters.forEach(counter => {
+      const updateCount = () => {
+        const target = parseInt(counter.getAttribute('data-target'));
+        const count = parseInt(counter.innerText);
+        const increment = target / speed;
+        
+        if (count < target) {
+          counter.innerText = Math.ceil(count + increment);
+          setTimeout(updateCount, 20);
+        } else {
+          counter.innerText = target;
+          if (target === 100) counter.innerText = target + '%';
+        }
+      };
+      
+      updateCount();
+    });
+  }
+  
+  // Show toast notification
+  function showToast(message, duration = 3000) {
+    const toast = document.createElement('div');
+    toast.className = 'toast-notification';
+    toast.innerHTML = `<i class="fas fa-check-circle"></i> ${message}`;
+    document.body.appendChild(toast);
+    
+    setTimeout(() => {
+      toast.remove();
+    }, duration);
+  }
+  
+  // Check for first visit
+  function checkFirstVisit() {
+    const hasVisited = localStorage.getItem('hasVisitedBefore');
+    if (!hasVisited) {
+      setTimeout(() => {
+        showToast('Welcome! 🎉 Let\'s create your dream home together', 5000);
+      }, 1000);
+      localStorage.setItem('hasVisitedBefore', 'true');
+    }
+  }
+  
+  // Back to top functionality
+  function setupBackToTop() {
+    const backToTopBtn = document.getElementById('backToTop');
+    
+    window.addEventListener('scroll', () => {
+      if (window.pageYOffset > 300) {
+        backToTopBtn.classList.add('show');
+      } else {
+        backToTopBtn.classList.remove('show');
+      }
+    });
+    
+    backToTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+  
+  // Newsletter subscription with Firebase
+  function setupNewsletter() {
+    const newsletterForm = document.getElementById('homeNewsletterForm');
+    if (newsletterForm) {
+      newsletterForm.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const emailInput = this.querySelector('input[type="email"]');
+        const email = emailInput.value;
+        const submitBtn = this.querySelector('button');
+        
+        if (!email) return;
+        
+        // Show loading state
+        const originalText = submitBtn.innerHTML;
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<span class="loading-spinner-small"></span> Subscribing...';
+        
+        try {
+          // Try to save to Firebase first (if available)
+          if (typeof addSubscriberToFirebase === 'function') {
+            const result = await addSubscriberToFirebase(email);
+            if (result.success) {
+              showToast('🎉 Thank you for subscribing! You\'ll receive our design inspiration newsletter.');
+              emailInput.value = '';
+            } else {
+              // Fallback to localStorage
+              saveToLocalStorage(email);
+            }
+          } else {
+            // Fallback to localStorage
+            saveToLocalStorage(email);
+          }
+        } catch (error) {
+          console.error('Newsletter subscription error:', error);
+          saveToLocalStorage(email);
+        } finally {
+          // Reset button
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = originalText;
+        }
+      });
+    }
+  }
+  
+  function saveToLocalStorage(email) {
+    let subscribers = JSON.parse(localStorage.getItem('newsletter_subscribers') || '[]');
+    if (!subscribers.includes(email)) {
+      subscribers.push(email);
+      localStorage.setItem('newsletter_subscribers', JSON.stringify(subscribers));
+      showToast('🎉 Thank you for subscribing! You\'ll receive our design inspiration newsletter.');
+      document.querySelector('#homeNewsletterForm input').value = '';
+    } else {
+      showToast('You are already subscribed!', 'info');
+    }
+  }
+  
+  // Preload images
+  function preloadImages() {
+    const images = [
+      'https://images.pexels.com/photos/3777574/pexels-photo-3777574.jpeg',
+      'https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg',
+      'https://images.pexels.com/photos/276724/pexels-photo-276724.jpeg'
+    ];
+    
+    images.forEach(src => {
+      const img = new Image();
+      img.src = src;
+    });
+  }
+  
+  // Helper function for escaping HTML
+  function escapeHtml(str) {
+    if (!str) return '';
+    const div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
+  }
+  
+  // Initialize everything
+  document.addEventListener('DOMContentLoaded', () => {
+    loadFeaturedProjects();
+    preloadImages();
+    checkFirstVisit();
+    setupBackToTop();
+    setupNewsletter();
+    
+    const statsSection = document.querySelector('.stats-section');
+    if (statsSection) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            animateCounters();
+            observer.disconnect();
+          }
+        });
+      }, { threshold: 0.5 });
+      
+      observer.observe(statsSection);
+    }
+  });
+  
+  // Expose functions globally
+  window.loadFeaturedProjects = loadFeaturedProjects;
+  window.showToast = showToast;
+</script>
+</body>
+</html>

@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Gallery | Rakesh Vishwakarma Interior Designs | Portfolio Showcase</title>
+  <meta name="description" content="Explore our stunning interior design gallery showcasing living rooms, bedrooms, kitchens, and more. Get inspired for your dream home transformation.">
+  <meta name="keywords" content="interior design gallery, home decor ideas, living room design, bedroom interior, modular kitchen gallery">
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    /* Gallery specific styles */
+    .gallery-full {
+      margin: 2rem 0;
+    }
+    
+    .gallery-filters {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    
+    .filter-btn {
+      background: #F3E3D5;
+      border: none;
+      padding: 0.8rem 1.8rem;
+      border-radius: 40px;
+      cursor: pointer;
+      font-weight: 500;
+      color: #4A3B2E;
+      transition: all 0.3s ease;
+    }
+    
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: #C28254;
+      color: white;
+      transform: translateY(-2px);
+    }
+    
+    .gallery-masonry {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+    
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 32px;
+      cursor: pointer;
+      background: #FFF;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      transition: all 0.3s ease;
+    }
+    
+    .gallery-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+    }
+    
+    .gallery-item img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    
+    .gallery-item:hover img {
+      transform: scale(1.05);
+    }
+    
+    .gallery-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0,0,0,0.6);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    
+    .gallery-item:hover .gallery-overlay {
+      opacity: 1;
+    }
+    
+    .gallery-overlay i {
+      color: white;
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+    }
+    
+    .gallery-overlay .category-badge {
+      background: #C28254;
+      padding: 0.3rem 1rem;
+      border-radius: 20px;
+      color: white;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+    
+    /* Lightbox Modal */
+    .lightbox {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.95);
+      z-index: 3000;
+      cursor: pointer;
+    }
+    
+    .lightbox.active {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .lightbox-content {
+      max-width: 90%;
+      max-height: 90%;
+      position: relative;
+    }
+    
+    .lightbox-content img {
+      max-width: 100%;
+      max-height: 80vh;
+      object-fit: contain;
+      border-radius: 16px;
+    }
+    
+    .lightbox-caption {
+      position: absolute;
+      bottom: -50px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      color: white;
+      padding: 1rem;
+      background: rgba(0,0,0,0.7);
+      border-radius: 16px;
+    }
+    
+    .close-lightbox {
+      position: absolute;
+      top: 20px;
+      right: 40px;
+      color: white;
+      font-size: 3rem;
+      cursor: pointer;
+      transition: 0.2s;
+      z-index: 3001;
+    }
+    
+    .close-lightbox:hover {
+      color: #C28254;
+      transform: scale(1.1);
+    }
+    
+    .lightbox-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      color: white;
+      font-size: 3rem;
+      cursor: pointer;
+      background: rgba(0,0,0,0.5);
+      padding: 0.5rem 1rem;
+      border-radius: 50px;
+      transition: 0.2s;
+    }
+    
+    .lightbox-nav:hover {
+      background: #C28254;
+    }
+    
+    .nav-prev {
+      left: 20px;
+    }
+    
+    .nav-next {
+      right: 20px;
+    }
+    
+    /* Counter Stats */
+    .gallery-stats {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin: 2rem 0;
+      flex-wrap: wrap;
+    }
+    
+    .stat-badge {
+      background: white;
+      padding: 0.8rem 1.5rem;
+      border-radius: 50px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    
+    .stat-badge i {
+      color: #C28254;
+    }
+    
+    /* Loading Spinner */
+    .loading-spinner {
+      text-align: center;
+      padding: 3rem;
+    }
+    
+    .loading-spinner i {
+      font-size: 3rem;
+      color: #C28254;
+      animation: spin 1s linear infinite;
+    }
+    
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+      .gallery-masonry {
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 1rem;
+      }
+      
+      .gallery-item img {
+        height: 250px;
+      }
+      
+      .lightbox-nav {
+        font-size: 2rem;
+      }
+      
+      .close-lightbox {
+        font-size: 2rem;
+        right: 20px;
+        top: 10px;
+      }
+      
+      .gallery-filters {
+        gap: 0.5rem;
+      }
+      
+      .filter-btn {
+        padding: 0.5rem 1rem;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="bg-warm"></div>
+<div class="subtle-pattern"></div>
+
+<header>
+  <div class="brand">✨ RAKESH VISHWAKARMA<br><span>Interior Designer & Architect</span></div>
+  <button class="menu-btn" onclick="toggleSidebar()" aria-label="Menu"><i class="fas fa-leaf"></i></button>
+</header>
+
+<nav id="sidebar" class="sidebar">
+  <button class="close-btn" onclick="toggleSidebar()" aria-label="Close">✕</button>
+  <ul>
+    <li><a href="index.html" onclick="toggleSidebar()"><i class="fas fa-home"></i> Home</a></li>
+    <li><a href="projects.html" onclick="toggleSidebar()"><i class="fas fa-palette"></i> Our Work</a></li>
+    <li><a href="gallery.html" onclick="toggleSidebar()"><i class="fas fa-camera"></i> Studio Gallery</a></li>
+    <li><a href="about.html" onclick="toggleSidebar()"><i class="fas fa-user-astronaut"></i> About Rakesh</a></li>
+    <li><a href="contact.html" onclick="toggleSidebar()"><i class="fas fa-envelope"></i> Contact</a></li>
+    <li><a href="admin.html" onclick="toggleSidebar()"><i class="fas fa-key"></i> Admin Zone</a></li>
+  </ul>
+  <div class="sidebar-footer">
+    <p style="font-size: 0.8rem; color: #9B7B5C; margin-top: 2rem; text-align: center;">
+      <i class="fas fa-phone-alt"></i> +91 98697 51264<br>
+      <i class="fas fa-envelope"></i> rakesh220582@gmail.com
+    </p>
+  </div>
+</nav>
+
+<main>
+  <div class="container">
+    <div class="page-header" data-aos="fade-up">
+      <h1 class="page-title">Studio Gallery</h1>
+      <p class="page-subtitle">Behind the scenes of beautiful transformations</p>
+    </div>
+
+    <!-- Gallery Stats -->
+    <div class="gallery-stats" data-aos="fade-up">
+      <div class="stat-badge">
+        <i class="fas fa-images"></i>
+        <span id="totalImages">0</span> Photos
+      </div>
+      <div class="stat-badge">
+        <i class="fas fa-tag"></i>
+        <span id="totalCategories">0</span> Categories
+      </div>
+      <div class="stat-badge">
+        <i class="fas fa-eye"></i>
+        <span id="viewCount">0</span> Views
+      </div>
+    </div>
+
+    <!-- Gallery Filters -->
+    <div class="gallery-filters" data-aos="fade-up">
+      <button class="filter-btn active" data-filter="all">All Photos</button>
+      <button class="filter-btn" data-filter="living">Living Rooms</button>
+      <button class="filter-btn" data-filter="bedroom">Bedrooms</button>
+      <button class="filter-btn" data-filter="kitchen">Kitchens</button>
+      <button class="filter-btn" data-filter="bathroom">Bathrooms</button>
+      <button class="filter-btn" data-filter="office">Office Spaces</button>
+    </div>
+
+    <!-- Gallery Masonry Grid -->
+    <div class="gallery-full" data-aos="fade-up">
+      <div class="gallery-masonry" id="galleryMasonry">
+        <div class="loading-spinner">
+          <i class="fas fa-spinner"></i>
+          <p>Loading gallery...</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Call to Action -->
+    <div class="cta-banner soft-card" data-aos="fade-up" style="text-align: center; margin: 3rem 0; padding: 2.5rem;">
+      <h3>Inspired by our work?</h3>
+      <p>Let's create something beautiful for your home too!</p>
+      <button class="btn-warm" onclick="window.location.href='contact.html'" style="margin-top: 1rem;">
+        <i class="fas fa-calendar-check"></i> Book Free Consultation
+      </button>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-content">
+    <div class="footer-section">
+      <h4>Rakesh Vishwakarma</h4>
+      <p>Premium Interiors & Architecture Since 2002</p>
+    </div>
+    <div class="footer-section">
+      <h4>Quick Links</h4>
+      <a href="index.html">Home</a>
+      <a href="projects.html">Projects</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-section">
+      <h4>Contact Info</h4>
+      <p><i class="fas fa-phone"></i> <a href="tel:+919869751264">+91 98697 51264</a></p>
+      <p><i class="fas fa-envelope"></i> <a href="mailto:rakesh220582@gmail.com">rakesh220582@gmail.com</a></p>
+    </div>
+    <div class="footer-section">
+      <h4>Follow Us</h4>
+      <div class="footer-social">
+        <a href="https://instagram.com/home._interior._decor" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://wa.me/919869751264" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        <a href="mailto:rakesh220582@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Rakesh Vishwakarma — Interiors with heart. Since 2002, transforming homes into dreams.</p>
+  </div>
+</footer>
+
+<!-- Lightbox Modal -->
+<div id="lightbox" class="lightbox">
+  <span class="close-lightbox">&times;</span>
+  <div class="lightbox-nav nav-prev">&#10094;</div>
+  <div class="lightbox-nav nav-next">&#10095;</div>
+  <div class="lightbox-content">
+    <img id="lightbox-img" src="" alt="">
+    <div class="lightbox-caption" id="lightbox-caption"></div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="script.js"></script>
+<script>
+  AOS.init({ duration: 700, once: true, offset: 100 });
+  
+  // Enhanced gallery data with categories and descriptions
+  const galleryData = [
+    { url: "https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg", category: "living", title: "Modern Living Room", description: "Elegant living room with contemporary furniture and warm lighting" },
+    { url: "https://images.pexels.com/photos/276724/pexels-photo-276724.jpeg", category: "living", title: "Cozy Living Space", description: "Comfortable seating area with natural light and wooden accents" },
+    { url: "https://images.pexels.com/photos/258154/pexels-photo-258154.jpeg", category: "bedroom", title: "Luxury Bedroom", description: "Master bedroom with premium bedding and ambient lighting" },
+    { url: "https://images.pexels.com/photos/271816/pexels-photo-271816.jpeg", category: "kitchen", title: "Modern Kitchen", description: "Modular kitchen with smart storage and modern appliances" },
+    { url: "https://images.pexels.com/photos/1571468/pexels-photo-1571468.jpeg", category: "living", title: "Elegant Hall", description: "Spacious hall with designer furniture and artwork" },
+    { url: "https://images.pexels.com/photos/279746/pexels-photo-279746.jpeg", category: "bedroom", title: "Minimalist Bedroom", description: "Clean lines and soothing colors for peaceful sleep" },
+    { url: "https://images.pexels.com/photos/1648771/pexels-photo-1648771.jpeg", category: "office", title: "Home Office", description: "Productive workspace with ergonomic design" },
+    { url: "https://images.pexels.com/photos/1903702/pexels-photo-1903702.jpeg", category: "bathroom", title: "Luxury Bathroom", description: "Spa-like bathroom with premium fixtures" },
+    { url: "https://images.pexels.com/photos/1454806/pexels-photo-1454806.jpeg", category: "kitchen", title: "Traditional Kitchen", description: "Warm and inviting kitchen with wooden cabinets" },
+    { url: "https://images.pexels.com/photos/271624/pexels-photo-271624.jpeg", category: "living", title: "Vintage Living Room", description: "Classic design with timeless appeal" },
+    { url: "https://images.pexels.com/photos/1571463/pexels-photo-1571463.jpeg", category: "bedroom", title: "Kids Bedroom", description: "Fun and colorful space for children" },
+    { url: "https://images.pexels.com/photos/276583/pexels-photo-276583.jpeg", category: "office", title: "Corporate Office", description: "Professional workspace with modern amenities" }
+  ];
+  
+  let currentImageIndex = 0;
+  let currentFilter = 'all';
+  
+  // Track gallery views
+  let galleryViews = localStorage.getItem('galleryViews') || 0;
+  galleryViews++;
+  localStorage.setItem('galleryViews', galleryViews);
+  document.getElementById('viewCount').innerText = galleryViews;
+  
+  // Load gallery with filter
+  function loadGallery(filter = 'all') {
+    const galleryContainer = document.getElementById('galleryMasonry');
+    const filteredData = filter === 'all' ? galleryData : galleryData.filter(item => item.category === filter);
+    
+    // Update stats
+    document.getElementById('totalImages').innerText = filteredData.length;
+    const uniqueCategories = [...new Set(galleryData.map(item => item.category))];
+    document.getElementById('totalCategories').innerText = uniqueCategories.length;
+    
+    if (filteredData.length === 0) {
+      galleryContainer.innerHTML = '<div style="text-align: center; padding: 3rem;"><i class="fas fa-camera"></i><p>No images found in this category.</p></div>';
+      return;
+    }
+    
+    let html = '';
+    filteredData.forEach((item, index) => {
+      const categoryName = getCategoryName(item.category);
+      html += `<div class="gallery-item" data-category="${item.category}" data-index="${index}" data-aos="fade-up" data-aos-delay="${(index % 6) * 50}">
+                  <img src="${item.url}" alt="${item.title}" loading="lazy">
+                  <div class="gallery-overlay">
+                    <i class="fas fa-search-plus"></i>
+                    <span class="category-badge">${categoryName}</span>
+                  </div>
+                </div>`;
+    });
+    galleryContainer.innerHTML = html;
+    
+    // Add click events to gallery items
+    attachGalleryEvents(filteredData);
+  }
+  
+  // Get category display name
+  function getCategoryName(category) {
+    const names = {
+      'living': 'Living Room',
+      'bedroom': 'Bedroom',
+      'kitchen': 'Kitchen',
+      'bathroom': 'Bathroom',
+      'office': 'Office Space'
+    };
+    return names[category] || category;
+  }
+  
+  // Attach click events to gallery items
+  function attachGalleryEvents(filteredData) {
+    const items = document.querySelectorAll('.gallery-item');
+    items.forEach((item, idx) => {
+      item.addEventListener('click', () => {
+        const actualIndex = galleryData.findIndex(g => g.url === filteredData[idx].url);
+        if (actualIndex !== -1) {
+          openLightbox(actualIndex);
+        }
+      });
+    });
+  }
+  
+  // Open lightbox
+  function openLightbox(index) {
+    currentImageIndex = index;
+    const image = galleryData[currentImageIndex];
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const caption = document.getElementById('lightbox-caption');
+    
+    lightboxImg.src = image.url;
+    caption.innerHTML = `<strong>${image.title}</strong><br>${image.description}<br><small>${getCategoryName(image.category)}</small>`;
+    lightbox.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  
+  // Close lightbox
+  function closeLightbox() {
+    const lightbox = document.getElementById('lightbox');
+    lightbox.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+  
+  // Navigate lightbox
+  function navigateLightbox(direction) {
+    currentImageIndex += direction;
+    if (currentImageIndex < 0) currentImageIndex = galleryData.length - 1;
+    if (currentImageIndex >= galleryData.length) currentImageIndex = 0;
+    
+    const image = galleryData[currentImageIndex];
+    const lightboxImg = document.getElementById('lightbox-img');
+    const caption = document.getElementById('lightbox-caption');
+    
+    lightboxImg.style.opacity = '0';
+    setTimeout(() => {
+      lightboxImg.src = image.url;
+      caption.innerHTML = `<strong>${image.title}</strong><br>${image.description}<br><small>${getCategoryName(image.category)}</small>`;
+      lightboxImg.style.opacity = '1';
+    }, 200);
+  }
+  
+  // Setup filter buttons
+  function setupFilters() {
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        // Update active state
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        
+        // Apply filter
+        currentFilter = btn.getAttribute('data-filter');
+        loadGallery(currentFilter);
+        
+        // Smooth scroll to gallery
+        document.querySelector('.gallery-full').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  }
+  
+  // Keyboard navigation for lightbox
+  function setupKeyboardNavigation() {
+    document.addEventListener('keydown', (e) => {
+      const lightbox = document.getElementById('lightbox');
+      if (lightbox.classList.contains('active')) {
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') navigateLightbox(-1);
+        if (e.key === 'ArrowRight') navigateLightbox(1);
+      }
+    });
+  }
+  
+  // Lazy loading images
+  function setupLazyLoading() {
+    if ('IntersectionObserver' in window) {
+      const imageObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const img = entry.target;
+            img.src = img.dataset.src || img.src;
+            img.classList.add('loaded');
+            observer.unobserve(img);
+          }
+        });
+      });
+      
+      document.querySelectorAll('img[data-src]').forEach(img => {
+        imageObserver.observe(img);
+      });
+    }
+  }
+  
+  // Initialize gallery
+  function initGallery() {
+    loadGallery('all');
+    setupFilters();
+    setupKeyboardNavigation();
+    setupLazyLoading();
+    
+    // Lightbox event listeners
+    const lightbox = document.getElementById('lightbox');
+    const closeBtn = document.querySelector('.close-lightbox');
+    const prevBtn = document.querySelector('.nav-prev');
+    const nextBtn = document.querySelector('.nav-next');
+    
+    closeBtn.addEventListener('click', closeLightbox);
+    prevBtn.addEventListener('click', () => navigateLightbox(-1));
+    nextBtn.addEventListener('click', () => navigateLightbox(1));
+    
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+  }
+  
+  // Initialize when DOM is ready
+  document.addEventListener('DOMContentLoaded', initGallery);
+</script>
+</body>
+</html>
